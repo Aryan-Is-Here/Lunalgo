@@ -1,0 +1,90 @@
+# Algorithm and visualizer spec
+
+## Step engine
+
+Each algorithm is a pure function from a valid input to a list of complete frames. Going back is showing the previous frame, so nothing is ever undone.
+
+A frame holds:
+
+- `state`: everything the view needs to draw
+- `marks`: what is active, compared, settled or pruned
+- `vars`: variable names and values to list beside the code
+- `tag`: which code line is running
+- `message`: one sentence on what just happened
+
+Rules:
+
+- Frames never share mutable data.
+- A frame cap stops runaway inputs. Input limits should make it unreachable.
+- Random input always passes the same validation as typed input.
+
+**Code sync:** the C++, Java and C sources mark lines with `//@name`. Markers are stripped before display and map a frame's `tag` to a line in each language. Every tag used must exist in all three.
+
+**Controls:** Back, Play/Pause, Next, Restart, speed, scrub bar. Keys: left and right arrows, space. Keys must not fire while typing in an input.
+
+## Views
+
+| View | Used by |
+|---|---|
+| Array (bars, cells, buckets) | Sorting, binary search |
+| Tree and forest | Heap sort, merge and quick recursion, Huffman, Trees section, state space trees |
+| Graph | Kruskal, Prim, Dijkstra, Bellman-Ford, Floyd-Warshall, TSP, coloring, Hamiltonian cycle |
+| Grid | DP tables, Strassen matrices, N-Queens and Sudoku boards |
+| Points | QuickHull |
+| Intervals | Activity selection, job sequencing |
+
+All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
+
+**State space tree:** active path, solutions and pruned branches must differ by more than color. Clicking a node shows its partial solution and can jump to its step.
+
+## Algorithm page
+
+What it does, use cases, advantages, disadvantages, time and space, visualizer, then the solver button. "Go to visualizer" at the top skips down.
+
+## The 31 algorithms
+
+"Recurrence" opens the solver pre-filled. "Cost" opens a stepped loop count.
+
+| Section | Algorithm | Solver button | Time |
+|---|---|---|---|
+| Sorting | Merge sort | Recurrence `2T(n/2) + n` | Θ(n log n) |
+| | Quick sort, first and last pivot | Recurrence, worst `T(n-1) + n`, best `2T(n/2) + n` | Θ(n²) worst, Θ(n log n) average |
+| | Heap sort, six functions | Recurrence for `max_heapify`: `T(2n/3) + 1`. Cost for `build_heap` and `heap_sort` | O(log n), Θ(n), O(n log n) |
+| | Counting sort | Cost | Θ(n + k) |
+| | Radix sort | Cost | Θ(d(n + k)) |
+| | Bucket sort | Cost | Θ(n) average, Θ(n²) worst |
+| Divide and Conquer | QuickHull | Recurrence, worst `T(n-1) + n`, balanced `2T(n/2) + n` | O(n²) worst |
+| | Binary search, both forms | Recurrence `T(n/2) + 1` | O(log n) |
+| | Strassen | Recurrence `7T(n/2) + n^2` | Θ(n^2.81) |
+| Greedy | Activity selection | Cost | O(n log n) |
+| | Fractional knapsack | Cost | O(n log n) |
+| | Huffman coding | Cost | O(n log n) |
+| | Job sequencing, simple slot scan | Cost | O(n²) |
+| | Kruskal | Cost | O(E log E) |
+| | Prim, binary heap | Cost | O(E log V) |
+| | Dijkstra, binary heap | Cost | O((V + E) log V) |
+| | Bellman-Ford | Cost | O(VE) |
+| Dynamic Programming | 0/1 knapsack | Cost | Θ(nW) |
+| | LCS | Cost | Θ(mn) |
+| | Matrix chain | Cost | Θ(n³) |
+| | Floyd-Warshall | Cost | Θ(V³) |
+| | Travelling salesman, Held-Karp | Cost | Θ(n² 2ⁿ) |
+| Backtracking | N-Queens | Recurrence, upper bound `nT(n-1) + n^2` | O(n!) |
+| | Sudoku, m empty cells | Recurrence, upper bound `9T(n-1) + 1`, n = empty cells | O(9^m) |
+| | Subset sum | Recurrence `2T(n-1) + 1` | O(2ⁿ) |
+| | Graph coloring, m colors | Recurrence for m = 3: `3T(n-1) + n` | O(m^V), times checking |
+| | Hamiltonian cycle | Recurrence, upper bound `(n-1)T(n-1) + n` | O(n!) |
+| Trees | Red-black tree | Cost: height at most 2 log(n + 1) | O(log n) |
+| | B-tree, minimum degree t | Cost: height at most log_t((n + 1)/2) | O(t log_t n) |
+| | Fibonacci heap | Cost: amortized, potential method | O(1) insert and decrease-key, O(log n) extract-min |
+| | Binomial heap | Cost: at most ⌊log n⌋ + 1 trees | O(log n) |
+
+Check each entry against a textbook when it is built.
+
+**Input limits to start from:** arrays 12 items; graphs 7 vertices; DP tables about 10 by 12; N-Queens 6; TSP 5 cities; Hamiltonian cycle 6; subset sum 6 items; Strassen 2×2 and 4×4; Sudoku 4×4 by default. A 9×9 Sudoku draws only the current path and its siblings.
+
+## Tests for every algorithm
+
+- Final result against an independent simple answer on fixed and random inputs: sorted order, brute-force optimum on small cases, structure rules after every tree or heap operation.
+- Every tag exists in all three sources, and the sources compile and give the same result.
+- Bad input gives a message, never a crash.

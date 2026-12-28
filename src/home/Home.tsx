@@ -1,0 +1,24 @@
+import { Cost } from './Cost'
+import { Definition } from './Definition'
+import { Everyday } from './Everyday'
+import { Families } from './Families'
+import { Hero } from './Hero'
+import { MoonDrop } from './MoonDrop'
+import { Rules } from './Rules'
+import { Tools } from './Tools'
+
+export function Home() {
+  return (
+    <>
+      <MoonDrop>
+        <Hero />
+        <Definition />
+      </MoonDrop>
+      <Everyday />
+      <Rules />
+      <Families />
+      <Cost />
+      <Tools />
+    </>
+  )
+}

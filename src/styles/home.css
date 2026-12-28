@@ -1,0 +1,161 @@
+.hero, .definition, .everyday, .rules, .families, .cost, .tools { padding-inline: var(--gutter); }
+.everyday, .rules, .families, .cost, .tools { padding-block: calc(var(--section) / 2); }
+.everyday .fit, .rules .fit, .families .fit, .cost .fit, .tools .fit { max-width: 620px; margin-inline: auto; }
+
+.lede { max-width: 60ch; margin: 32px auto 0; text-align: center; text-wrap: pretty; }
+
+/* Hero */
+.moon-drop { position: relative; }
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding-block: 110px 48px; overflow-x: clip; }
+.hero-center { position: relative; width: min(100%, 860px); display: grid; gap: clamp(18px, 2.4vw, 30px); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin-top: 8px; }
+
+.moon-slot { display: inline-block; width: 0.8em; height: 0.8em; margin: 0 0.02em; vertical-align: -0.057em; }
+.moon-slot img { width: 100%; height: 100%; visibility: hidden; }
+.moon { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; pointer-events: none; z-index: 2; }
+[data-still] > .moon { display: none; }
+[data-still] .moon-slot img { visibility: visible; }
+
+/* The photos fly out towards their own corner as the hero scrolls away */
+.tile {
+  position: absolute; width: clamp(150px, min(15.5vw, 24svh), 250px);
+  opacity: calc(1 - var(--p, 0));
+  transform: translate(calc(var(--p, 0) * var(--dx) * 1%), calc(var(--p, 0) * var(--dy) * 1%));
+}
+.tile .cut { aspect-ratio: 1; animation: pop var(--moderate) var(--spring) backwards; }
+.tile-1 { left: 3.5%; top: max(12%, 94px); --dx: -130; --dy: -40; }
+.tile-1 .cut { aspect-ratio: 0.9; }
+.tile-2 { right: 3.5%; top: max(12.5%, 94px); --dx: 130; --dy: -40; }
+.tile-2 .cut { animation-delay: 70ms; }
+.tile-3 { left: 1.5%; bottom: 5%; --dx: -130; --dy: 10; }
+.tile-3 .cut { aspect-ratio: 1.12; animation-delay: 140ms; }
+.tile-4 { right: 2%; bottom: 6%; --dx: 130; --dy: 10; }
+.tile-4 .cut { animation-delay: 210ms; }
+[data-still] .tile { opacity: 1; transform: none; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } }
+.pop { opacity: 0; }
+.pop.in { opacity: 1; animation: pop var(--moderate) var(--spring) backwards; }
+@media (prefers-reduced-motion: reduce) { .pop { opacity: 1; } }
+
+/* Definition */
+.definition { padding-block: var(--section) calc(var(--section) / 2); }
+.definition .fit { max-width: 860px; margin-inline: auto; }
+.statement { max-width: 24em; margin: clamp(40px, 5vw, 64px) auto 0; text-align: center; text-wrap: balance; font-size: clamp(24px, 3.1vw, 42px); font-weight: 600; line-height: 1.2; }
+.definition .lede { color: var(--soft); }
+
+/* Everyday */
+.everyday-grid { max-width: 1040px; margin: clamp(48px, 6vw, 80px) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 80px) clamp(24px, 7vw, 96px); }
+.everyday-grid li { text-align: center; }
+.everyday-grid li:nth-child(even) { translate: 0 clamp(0px, 7vw, 96px); }
+.everyday-grid { padding-bottom: clamp(0px, 7vw, 96px); }
+.everyday-grid .cut { aspect-ratio: 1.08; }
+.everyday-grid .act { margin-top: 24px; color: var(--soft); font-weight: 500; }
+.everyday-grid h3 { margin: 6px 0 10px; font-size: clamp(36px, 4.4vw, 58px); line-height: 1; }
+.everyday-grid li > p:last-child { max-width: 34ch; margin-inline: auto; text-wrap: pretty; }
+
+/* Pills */
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pills button { min-height: 44px; padding: 0 18px; border-radius: var(--radius); background: var(--pill); color: var(--pill-text); font: 400 18px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; transition: background-color var(--fast) var(--snap), color var(--fast) var(--snap); }
+.pills [aria-selected='true'] { background: var(--blush); color: var(--wine); }
+@media (hover: hover) { .pills [aria-selected='false']:hover { color: var(--white); } }
+
+/* Rules */
+.rules-card {
+  max-width: 1200px; margin: clamp(40px, 5vw, 64px) auto 0; padding: clamp(28px, 4vw, 56px);
+  display: grid; grid-template-columns: auto 1fr minmax(300px, 0.9fr); gap: clamp(28px, 4vw, 60px); align-items: center;
+  background: var(--wine); border: 1px solid var(--black); border-radius: 38px;
+}
+.pills-stack { flex-direction: column; justify-content: center; }
+.pills-stack button { text-align: left; }
+.rules-card .pills button { background: var(--burgundy); }
+.rules-card .pills [aria-selected='true'] { background: var(--blush); }
+.rules-text { min-height: 270px; display: grid; align-content: center; }
+.rules-text h3 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1; margin-bottom: 18px; text-wrap: balance; }
+.rules-text p { max-width: 38ch; text-wrap: pretty; }
+.euclid { background: var(--burgundy); border-radius: 12px; padding: 20px; }
+.code { font-weight: 600; font-size: 18px; margin-bottom: 18px; }
+.code li { padding: 5px 10px; border-radius: 6px; }
+.code li[data-depth='1'] { margin-left: 22px; }
+.code li[data-depth='2'] { margin-left: 44px; }
+.euclid .on { background: var(--blush); color: var(--wine); }
+.euclid li, .euclid td { transition: background-color var(--fast) var(--snap), color var(--fast) var(--snap); }
+.euclid table { width: 100%; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+.euclid th { font-weight: 400; font-size: 15px; color: var(--blush); text-align: left; padding: 2px 10px; }
+.euclid thead th:not(:first-child) { text-align: center; }
+.euclid td { width: 34%; padding: 5px; text-align: center; font-weight: 700; border-radius: 6px; background: var(--wine); }
+
+/* Families */
+.family-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(20px, 3.4vw, 48px); margin-top: clamp(40px, 5vw, 60px); }
+.family-tabs button { position: relative; padding: 8px 26px 8px 0; color: var(--soft); font: 400 clamp(22px, 2.3vw, 30px)/1.1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: underline transparent 3px; text-underline-offset: 8px; transition: color var(--fast) var(--snap), text-decoration-color var(--fast) var(--snap); }
+.family-tabs [aria-selected='true'] { color: var(--white); text-decoration-color: currentColor; }
+.badge { position: absolute; right: 0; top: 0; min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 7px; border: 1px solid currentColor; font: 700 12px/1 var(--body); }
+[aria-selected='true'] .badge { background: var(--white); color: var(--wine); }
+.algorithms { max-width: 1240px; margin: clamp(36px, 4vw, 56px) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; }
+.algorithms li { width: calc((100% - 72px) / 4); text-align: center; }
+.frame { background: var(--wine); aspect-ratio: 1; display: grid; place-items: center; }
+.frame svg { width: 62%; }
+.algorithms h3 { margin: 20px 0 8px; }
+.algorithms p { max-width: 26ch; margin-inline: auto; line-height: 1.35; text-wrap: balance; }
+.algorithms .cost-line { margin-top: 10px; color: var(--soft); font-weight: 700; }
+
+/* Cost */
+.cost .pills { margin-top: 36px; }
+.cost .pills button { text-transform: none; font-size: 20px; }
+.growth { width: 100%; max-width: 1080px; margin: 28px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.growth thead th { font-weight: 500; font-size: 16px; padding-bottom: 10px; text-align: left; }
+.growth tbody tr { border-top: 1px solid var(--black); }
+.growth tbody th { width: 24%; text-align: left; font: 400 clamp(40px, 5vw, 68px)/1 var(--tall); padding: 16px 16px 16px 0; white-space: nowrap; }
+.growth td { padding-right: 16px; }
+.growth td:nth-child(3), .growth td:nth-child(4) { font-weight: 700; font-size: clamp(18px, 1.8vw, 24px); }
+.growth td:nth-child(3) { width: 21%; }
+.growth td:nth-child(4) { width: 27%; }
+
+/* Tools */
+.tools { padding-bottom: var(--section); }
+.tools-grid { max-width: 1160px; margin: clamp(36px, 5vw, 60px) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { grid-row: span 4; background: var(--blush); color: var(--wine); padding: clamp(72px, 8vw, 104px) clamp(24px, 4vw, 56px); display: grid; grid-template-rows: subgrid; row-gap: 0; justify-items: center; text-align: center; }
+.panel h3 { font-size: clamp(40px, 4.8vw, 66px); line-height: 1; text-wrap: balance; align-self: center; }
+.panel > p { max-width: 34ch; margin-top: 16px; text-wrap: pretty; }
+.figure { width: 100%; height: 150px; margin: 28px 0 32px; }
+.formula { display: grid; align-content: center; gap: 8px; font-weight: 700; font-size: clamp(20px, 2.2vw, 28px); }
+.formula strong { font: 400 clamp(48px, 5.4vw, 72px)/1 var(--tall); color: var(--red); }
+.bars { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
+.bars i { width: 34px; background: var(--wine); border-radius: 5px; }
+.bars .on { background: var(--red); }
+
+/* Pages that are not built yet */
+.next-up { min-height: 100svh; padding: 140px var(--gutter) 80px; display: grid; align-content: center; justify-items: center; }
+.next-up .fit { max-width: 860px; }
+.next-up .action { margin-top: 32px; }
+
+@media (max-width: 1000px) {
+  .rules-card { grid-template-columns: 1fr 1fr; }
+  .rules-card .pills { grid-column: 1 / -1; flex-direction: row; }
+  .algorithms li { width: calc((100% - 24px) / 2); }
+}
+@media (max-width: 860px) {
+  .tile { width: clamp(118px, 32vw, 210px); }
+  .tile-1 { left: 3%; }
+  .tile-2 { right: 3%; }
+  .tile-3 { left: -3%; }
+  .tile-4 { right: -3%; }
+}
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .rules-card { grid-template-columns: 1fr; border-radius: 28px; }
+  .rules-text { min-height: 230px; text-align: center; justify-items: center; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; align-items: center; }
+  .algorithms { gap: 36px 14px; }
+  .algorithms li { width: calc((100% - 14px) / 2); }
+  .algorithms h3 { font-size: 25px; }
+  .algorithms p { font-size: 16px; }
+  .growth thead { display: none; }
+  .growth tr { display: grid; grid-template-columns: 38% 1fr; padding: 14px 0; align-items: center; }
+  .growth tbody th { width: auto; grid-row: span 3; padding: 0; }
+  .growth td:nth-child(n) { width: auto; padding: 0; }
+}
+@media (max-width: 520px) {
+  .everyday-grid { grid-template-columns: 1fr; }
+}
