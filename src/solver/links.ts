@@ -1,4 +1,6 @@
 import { bucketSort, buildHeap, countingSort, heapSort, radixSort, type Cost } from './costs'
+import { floydWarshall, heldKarp, knapsack, lcs, matrixChain } from './dynamic-costs'
+import { activitySelection, bellmanFord, dijkstra, fractionalKnapsack, huffman, jobSequencing, kruskal, prim } from './greedy-costs'
 
 /** What an algorithm's solver button opens: recurrences, loop counts, or both. */
 export type LinkItem = { label?: string } & ({ recurrence: string } | { cost: Cost })
@@ -41,6 +43,58 @@ export const links: Record<string, SolverLink> = {
   strassen: {
     note: 'Seven products of half-size matrices, plus additions that touch all n² entries.',
     items: [{ recurrence: '7T(n/2) + n^2' }],
+  },
+  'activity-selection': {
+    note: 'One sort, then one pass over the list. Count both to see which one decides.',
+    items: [{ cost: activitySelection }],
+  },
+  'fractional-knapsack': {
+    note: 'One sort, then the bag is packed in a single pass.',
+    items: [{ cost: fractionalKnapsack }],
+  },
+  'huffman-coding': {
+    note: 'A loop around a heap. Count how often the heap is used, then multiply by what one use costs.',
+    items: [{ cost: huffman }],
+  },
+  'job-sequencing': {
+    note: 'For every job, a walk over the slots. Count how long those walks can get.',
+    items: [{ cost: jobSequencing }],
+  },
+  kruskal: {
+    note: 'One sort, then two short climbs for every edge.',
+    items: [{ cost: kruskal }],
+  },
+  prim: {
+    note: 'Everything depends on how often an edge is looked at and how much each use of the heap costs.',
+    items: [{ cost: prim }],
+  },
+  dijkstra: {
+    note: 'Everything depends on how often an edge is looked at and how much each use of the heap costs.',
+    items: [{ cost: dijkstra }],
+  },
+  'bellman-ford': {
+    note: 'One loop inside another: rounds on the outside, edges on the inside.',
+    items: [{ cost: bellmanFord }],
+  },
+  knapsack: {
+    note: 'One loop inside another: items on the outside, room in the bag on the inside.',
+    items: [{ cost: knapsack }],
+  },
+  'longest-common-subsequence': {
+    note: 'One cell for each pair of letters. Count the cells and what each of them takes.',
+    items: [{ cost: lcs }],
+  },
+  'matrix-chain': {
+    note: 'Three loops inside each other, but the inner two get longer and shorter as they go. Add up what they really do.',
+    items: [{ cost: matrixChain }],
+  },
+  'floyd-warshall': {
+    note: 'Three loops inside each other, each over all vertices.',
+    items: [{ cost: floydWarshall }],
+  },
+  'travelling-salesman': {
+    note: 'Count the sets of cities, the places each can end in, and the places it can have come from.',
+    items: [{ cost: heldKarp }],
   },
   'n-queens': {
     note: 'An upper bound: up to n columns to try, each leaving one row less, plus checking every column for attacks.',

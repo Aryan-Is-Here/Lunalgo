@@ -125,6 +125,29 @@
 .pointer text { fill: var(--wine); font: 800 15px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 5; paint-order: stroke; }
 .edge { fill: none; stroke: var(--wine); stroke-width: 1.5; }
 .edge-gone { opacity: 0.45; }
+.graph .cell-index { font-size: 14px; font-weight: 700; }
+.link path { fill: none; stroke: var(--wine); stroke-width: 1.5; transition: stroke var(--fast) var(--snap); }
+.link .link-head { fill: var(--wine); stroke: none; }
+.link-done path { stroke-width: 5; }
+.link-active path { stroke: var(--red); stroke-width: 5; }
+.link-active .link-head, .link-pivot .link-head { fill: var(--red); }
+.link-pivot path { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.link-gone { opacity: 0.4; }
+.link-gone path { stroke-dasharray: 4 5; }
+.link-weight { fill: var(--wine); font: 700 15px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 6; paint-order: stroke; font-variant-numeric: tabular-nums; }
+.link-weight-active, .link-weight-done { font-weight: 900; font-size: 17px; }
+.link-weight-gone { opacity: 0.5; }
+.table-head { fill: var(--wine); font: 600 13px/1 var(--mono); text-anchor: middle; }
+.table-lead { text-anchor: end; }
+.table-on { fill: var(--red); font-weight: 800; font-size: 15px; }
+.note { fill: var(--wine); font: 600 14px/1 var(--body); }
+.time-line { stroke: var(--red); stroke-width: 3; }
+.cut { stroke: var(--white); stroke-width: 3; stroke-dasharray: 7 5; }
+.answer { fill: var(--red); font: 900 22px/1 var(--body); letter-spacing: 0.06em; }
+.cell .matrix-size { font-size: 12px; font-weight: 600; }
+.cut-note { fill: var(--wine); font: 600 10px/1 var(--mono); }
+.cut-note-active, .cut-note-done { fill: var(--white); }
+.bag { fill: none; stroke: var(--wine); stroke-width: 3; }
 [data-dir='forward'] .arrives { animation: arrive var(--fast) var(--snap) backwards; }
 @keyframes arrive { from { transform: translate(var(--dx), var(--dy)); } }
 
