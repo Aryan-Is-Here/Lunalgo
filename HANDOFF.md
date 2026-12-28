@@ -4,8 +4,9 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 4 is done, so 9 of 31 algorithms are live. **Next: Phase 5, Greedy** (read `docs/algorithms.md`).
-- **Last updated:** 2026-12-28
+- **Current phase:** 6 is done, so 22 of 31 algorithms are built. **Next: Phase 7, Backtracking** (read `docs/algorithms.md`).
+- **Published:** up to Phase 4. Phases 5 and 6 are committed locally and wait for the user's go-ahead to push.
+- **Last updated:** 2026-12-29
 
 ## Goal
 
@@ -43,8 +44,8 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] **2. Recurrence solver:** all forms, three methods, cost derivations
 - [x] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
 - [x] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
-- [ ] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
-- [ ] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman
+- [x] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
+- [x] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman
 - [ ] **7. Backtracking:** N-Queens, Sudoku, subset sum, graph coloring, Hamiltonian cycle, all with a state space tree
 - [ ] **8. Trees:** red-black, B-tree, Fibonacci heap, binomial heap
 - [ ] **9. Launch pass:** accessibility, phones, speed, link home page cards to real pages
@@ -55,9 +56,10 @@ Publishing can start any time after Phase 1, with later sections marked as comin
 
 - **Merge sort** is the simplest pattern to copy. **Quick sort** shows options that change the code, **heap sort** shows options that change the operation. "Adding an algorithm" in `docs/algorithms.md` has the steps.
 - **Player** (`usePlayer`, `Controls`), **`ZoomPane`** with `layoutTree`, and **`Tex`** serve both the visualizers and the solver.
-- **Drawing parts:** array cells, call bars and round tree nodes are in `src/views/`. Phase 5 still needs a shared graph view (Kruskal, Prim, Dijkstra, Bellman-Ford) that phases 6 and 7 use too, and an intervals view.
+- **Drawing parts** in `src/views/`: array cells, call bars, round tree nodes, graphs (`layoutGraph` and `GraphDrawing`) and tables (`Table`). "Views" in `docs/algorithms.md` says what each does.
+- **For Phase 7:** graph coloring and Hamiltonian cycle can take their input from `src/algorithms/graph.ts` and their drawing from `GraphDrawing`; boards can use `Table`. The state space tree view is still to build, and all five need it.
 - **Solver links:** `src/solver/links.ts` already holds the recurrence of every algorithm that has one. Those pages only need building.
-- **Cost derivations:** done for sorting, including `build_heap`. The other loop counts are written in `src/solver/costs.ts` together with each algorithm, so they match its code.
+- **Cost derivations:** done for sorting, Greedy and Dynamic Programming. Only the Trees section still needs them; write each one together with its algorithm, so it matches the code.
 
 ## Project map
 
@@ -72,10 +74,11 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/pages/` | `Listing` (all algorithms, one section), `AlgorithmPage` (template), `SolverPage`, `NextUp` (placeholder and 404) |
 | `src/solver/` | Solver logic without UI: parser, classifier, one module per method, numeric checks, algorithm links, loop counts |
 | `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
-| `src/engine/` | Types, frame recorder, number input, code tags, `usePlayer` |
-| `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `layout.ts` (tree layout) |
+| `src/engine/` | Types, frame recorder, reading typed input (`input.ts`), wording for messages (`text.ts`), code tags, `usePlayer` |
+| `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `Table`, `GraphDrawing`, `layout.ts` (trees), `graph.ts` (graphs) |
 | `src/visualizer/` | Input bar, stage, controls, code panel |
 | `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
+| `src/algorithms/graph.ts`, `knapsack.ts` | Input that several algorithms share: typed and random graphs, items for a bag |
 | `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
 | `tests/` | `pages/` holds checks every algorithm must pass and draws every step, `samples/` compiles and runs the code shown, `<section>.test.ts` checks results against an independent method, `recurrences.ts` lists textbook recurrences with their answers |
 | `src/styles/global.css` | Palette, role variables, shared components |

@@ -39,8 +39,10 @@ Built so far, all in `src/views/`:
 - `RangeBars`: calls as bars under the array they work on (quick sort, binary search)
 - `Disc`: a round tree node (heap). Reuse it for the Trees section
 - `layoutTree`: tidy tree layout (merge sort, recursion trees)
+- `layoutGraph` and `GraphDrawing`: places vertices without crossings where it can, then draws edges, arrows, weights and vertex labels. The layout depends only on the graph, so vertices never move between steps
+- `Table`: a grid with row and column headings (DP tables, distance tables, the item table of a knapsack). `cellBox` gives the box to pass as `target`
 
-Points, matrices and buckets are drawn in their own algorithm's `View.tsx`. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
+`greedy/HeapGraphView.tsx` is the whole drawing for Prim and Dijkstra. Points, intervals, matrices and buckets are drawn in their own algorithm's `View.tsx`. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
 
 **State space tree:** active path, solutions and pruned branches must differ by more than color. Clicking a node shows its partial solution and can jump to its step.
 
@@ -57,13 +59,13 @@ Copy the shape of `src/algorithms/sorting/merge-sort/`:
 3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`. If options change the code, `code` can be a function of the input, as in quick sort.
 4. `View.tsx`: draws one frame inside `ZoomPane`. Pass the cells in play as `target` so the pane can follow them.
 5. `index.ts`: page text, costs, legend.
-6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count in `src/solver/costs.ts` and link it. A test fails while a finished algorithm has no link.
+6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count beside the others (`costs.ts` for sorting, `greedy-costs.ts`, `dynamic-costs.ts`; start a new file for Trees) and link it. A test fails while a finished algorithm has no link.
 7. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
 8. Tests: `tests/pages/<section>.test.ts` checks every finished algorithm in the catalog by itself, so a new section only needs that two-line file. Write result checks in `tests/<section>.test.ts`, and add the code samples to `tests/samples/<section>.test.ts`.
 
 ## The 31 algorithms
 
-Sorting and Divide and Conquer are built.
+Sorting, Divide and Conquer, Greedy and Dynamic Programming are built.
 
 "Recurrence" opens the solver pre-filled. "Cost" opens a stepped loop count.
 
@@ -102,6 +104,8 @@ Sorting and Divide and Conquer are built.
 | | Binomial heap | Cost: at most ⌊log n⌋ + 1 trees | O(log n) |
 
 Check each entry against a textbook when it is built.
+
+**Graph input** is typed as `A-B 4` for an edge or `A>B 4` for a directed one. `graphInput` in `src/algorithms/graph.ts` takes the rules (directed or not, weight range, size limits, and `check` for anything else, such as being connected) and supplies parsing and messages. `startInput` adds a start vertex. `randomGraph` and `randomDirected` make examples.
 
 **Input limits to start from:** arrays 12 items; graphs 7 vertices; DP tables about 10 by 12; N-Queens 6; TSP 5 cities; Hamiltonian cycle 6; subset sum 6 items; Strassen 2×2 and 4×4; Sudoku 4×4 by default. A 9×9 Sudoku draws only the current path and its siblings.
 
