@@ -22,7 +22,7 @@ It must deploy at no cost.
 |---|---|
 | Home page | Finished and approved. Keep its look |
 | Inner page colors | The reverse of home: blush page, wine text, red headlines and active step, wine code panels and header |
-| Hosting | GitHub Pages from a public repository named `lunalgo`. Not WordPress |
+| Hosting | GitHub Pages from the public repository `Aryan-Is-Here/Lunalgo`. Not WordPress |
 | Solver input | Divide and conquer, subtract and conquer, uneven splits, Fibonacci style, square roots, plus `nT(n-1)` for backtracking |
 | Drawing | 2D with zoom and pan. No 3D |
 | No natural recurrence | Button says "See the cost derivation" and opens a stepped loop count on the solver page |
@@ -93,22 +93,23 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 - **Fonts:** Anton for tall headlines and labels, Archivo (width 125, weight 900) for wide ones, Archivo for text. Archivo has no Greek letters, so Θ and other math go through KaTeX.
 - **Headlines** pair a claim with an aside in brackets, one wide line and one tall line, through `FitStack`.
 - **Copy:** plain, short, US spelling.
-- **Files in `public/`:** use `asset('img/x.webp')`, never `/img/x.webp`. The site lives under `/lunalgo/`.
+- **Files in `public/`:** use `asset('img/x.webp')`, never `/img/x.webp`. The site lives under `/Lunalgo/`, spelled like the repository.
 - **Scroll wheel** zooms a drawing only after clicking it or with Ctrl held, so it never traps page scrolling.
 
 ## Working notes
 
-- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
+- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/Lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
 - `npm run build` type-checks, builds, then writes the route pages. `npm test` takes a few seconds, including compiling the samples.
 - `g++`, `gcc` and JDK 17 are installed, so tests compile and run the C++, C and Java samples. A missing compiler skips them locally and fails on GitHub.
 - The browser pane can pause CSS transitions between tool calls. Wait, then take a screenshot, before trusting a computed color.
 
 ## Waiting on the user
 
-- Create the public GitHub repository `lunalgo` before the first push, then set Settings, Pages, Source to "GitHub Actions". Address: `https://aryan-is-here.github.io/lunalgo/`. Ask before pushing.
-- `src/site.ts` holds a phone number and email, and commits carry the git author email. All become public, including in git history, on the first push. Confirm once more at that point.
+- In the repository's Settings, Pages, set Source to "GitHub Actions" so the publish workflow can run. Address: `https://aryan-is-here.github.io/Lunalgo/`.
+- Every push to `main` publishes the site. Ask before pushing.
+- The phone number was removed from the site and from git history before the first push. Don't add it back. The email in `src/site.ts` is public on purpose.
 
 ## Known issues
 
-- The publish workflow has not run yet, since nothing is pushed. The build was checked locally on a server that behaves like GitHub Pages.
+- The publish workflow has not been seen to finish yet. The build was checked locally on a server that behaves like GitHub Pages.
 - Pinch zoom was tested with simulated touches only, not on a real phone.

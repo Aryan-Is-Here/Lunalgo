@@ -8,7 +8,6 @@ const contacts = [
   { name: 'GitHub', value: site.github, href: site.github, text: strip(site.github) },
   { name: 'LinkedIn', value: site.linkedin, href: site.linkedin, text: strip(site.linkedin) },
   { name: 'Gmail', value: site.email, href: `mailto:${site.email}`, text: site.email },
-  { name: 'Phone', value: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}`, text: site.phone },
 ]
 
 export function Footer() {
