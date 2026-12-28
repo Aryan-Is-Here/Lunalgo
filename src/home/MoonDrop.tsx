@@ -1,8 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { asset } from '../lib/asset'
 
 /** The gap left for the moon in ALGORITHM. */
 export const MoonSlot = ({ at }: { at: 'from' | 'to' }) => (
-  <span className="moon-slot" data-moon={at}><img src="/img/moon.webp" alt="" /></span>
+  <span className="moon-slot" data-moon={at}><img src={asset('img/moon.webp')} alt="" /></span>
 )
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
@@ -75,7 +76,7 @@ export function MoonDrop({ children }: { children: ReactNode }) {
   return (
     <div ref={wrap} className="moon-drop">
       {children}
-      <img ref={moon} className="moon" src="/img/moon.webp" alt="" />
+      <img ref={moon} className="moon" src={asset('img/moon.webp')} alt="" />
     </div>
   )
 }

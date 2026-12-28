@@ -6,9 +6,9 @@ Each algorithm is a pure function from a valid input to a list of complete frame
 
 A frame holds:
 
-- `state`: everything the view needs to draw
-- `marks`: what is active, compared, settled or pruned
-- `vars`: variable names and values to list beside the code
+- `state`: everything the view needs to draw, including what is active, compared, settled or pruned
+- `vars`: variable names and values to list beside the code. Keep the same names in every frame, `null` when not set
+- `counts`: running totals, such as comparisons
 - `tag`: which code line is running
 - `message`: one sentence on what just happened
 
@@ -18,7 +18,7 @@ Rules:
 - A frame cap stops runaway inputs. Input limits should make it unreachable.
 - Random input always passes the same validation as typed input.
 
-**Code sync:** the C++, Java and C sources mark lines with `//@name`. Markers are stripped before display and map a frame's `tag` to a line in each language. Every tag used must exist in all three.
+**Code sync:** the C++, Java and C sources mark lines with `//@name`. Markers are stripped before display and map a frame's `tag` to a line in each language. Every tag used must exist in all three, and every tag marked must be used. Several lines can share a tag.
 
 **Controls:** Back, Play/Pause, Next, Restart, speed, scrub bar. Keys: left and right arrows, space. Keys must not fire while typing in an input.
 
@@ -33,13 +33,25 @@ Rules:
 | Points | QuickHull |
 | Intervals | Activity selection, job sequencing |
 
-All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
+Built so far: array cells and tree layout. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
 
 **State space tree:** active path, solutions and pruned branches must differ by more than color. Clicking a node shows its partial solution and can jump to its step.
 
 ## Algorithm page
 
 What it does, use cases, advantages, disadvantages, time and space, visualizer, then the solver button. "Go to visualizer" at the top skips down.
+
+## Adding an algorithm
+
+Copy the shape of `src/algorithms/sorting/merge-sort/`:
+
+1. `steps.ts`: the frames, as a pure function with no UI code.
+2. `input.ts`: fields, limits, example, random.
+3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`.
+4. `View.tsx`: draws one frame inside `ZoomPane`. Pass the cells in play as `target` so the pane can follow them.
+5. `index.ts`: page text, costs, solver link, legend.
+6. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
+7. Tests: add it to `tests/algorithms.test.ts`, write its own result checks, and add a program in `tests/harness/` for the samples.
 
 ## The 31 algorithms
 

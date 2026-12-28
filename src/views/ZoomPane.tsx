@@ -1,0 +1,214 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import type { Box } from './layout'
+
+type View = { x: number; y: number; k: number }
+type Point = { x: number; y: number }
+
+const MIN = 0.25
+const MAX = 4
+const PAD = 24
+/** Clears the zoom buttons and legend. */
+const PAD_BOTTOM = 58
+/** On a phone, fitting everything makes numbers unreadable, so start zoomed in and follow the action. */
+const NARROW = 600
+const READABLE = 0.72
+const START = 0.8
+
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
+
+function fitView(content: Box, size: { w: number; h: number }): View {
+  const k = clamp(Math.min((size.w - PAD * 2) / content.width, (size.h - PAD - PAD_BOTTOM) / content.height), MIN, 1.5)
+  return {
+    k,
+    x: size.w / 2 - (content.x + content.width / 2) * k,
+    y: (size.h + PAD - PAD_BOTTOM) / 2 - (content.y + content.height / 2) * k,
+  }
+}
+
+/** Moves only as far as needed to bring `target` inside the pane. */
+function reveal(view: View, target: Box, size: { w: number; h: number }): View {
+  const shift = (start: number, length: number, offset: number, room: number, padEnd: number) => {
+    const from = start * view.k + offset
+    const to = from + length * view.k
+    if (to - from > room - PAD - padEnd) return (room + PAD - padEnd - to - from) / 2
+    if (from < PAD) return PAD - from
+    if (to > room - padEnd) return room - padEnd - to
+    return 0
+  }
+  const dx = shift(target.x, target.width, view.x, size.w, PAD)
+  const dy = shift(target.y, target.height, view.y, size.h, PAD_BOTTOM)
+  return dx || dy ? { ...view, x: view.x + dx, y: view.y + dy } : view
+}
+
+function zoomAt(view: View, point: Point, factor: number): View {
+  const k = clamp(view.k * factor, MIN, MAX)
+  return { k, x: point.x - ((point.x - view.x) * k) / view.k, y: point.y - ((point.y - view.y) * k) / view.k }
+}
+
+/**
+ * The drawing surface every visualizer sits in. Drag to pan; pinch, use the
+ * buttons, or scroll (after clicking it, or with Ctrl held) to zoom. A plain
+ * scroll over an untouched pane still scrolls the page.
+ */
+export function ZoomPane({ content, target, label, children }: {
+  content: Box
+  /** What the current step is about. Kept in sight while following. */
+  target: Box
+  label: string
+  children: ReactNode
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ w: 0, h: 0 })
+  // `null` shows everything and refits when the pane or its content changes.
+  const [manual, setManual] = useState<View | null>(null)
+  const [follow, setFollow] = useState(true)
+  const [dragging, setDragging] = useState(false)
+  const pointers = useRef(new Map<number, Point>())
+  const started = useRef<Point | null>(null)
+
+  const fitted = size.w ? fitView(content, size) : { x: 0, y: 0, k: 1 }
+  const view = manual ?? fitted
+  const latest = useRef(view)
+  latest.current = view
+
+  useLayoutEffect(() => {
+    const el = host.current!
+    let first = true
+    const measure = () => {
+      const next = { w: el.clientWidth, h: el.clientHeight }
+      setSize(next)
+      if (first && next.w) {
+        first = false
+        const fit = fitView(content, next)
+        if (next.w < NARROW && fit.k < READABLE) {
+          const k = START
+          const centered = {
+            k,
+            x: next.w / 2 - (target.x + target.width / 2) * k,
+            y: PAD - target.y * k,
+          }
+          setManual(reveal(centered, target, next))
+        }
+      }
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+    // Only the starting position depends on the content.
+  }, [])
+
+  useEffect(() => {
+    if (follow && size.w) setManual((now) => now && reveal(now, target, size))
+  }, [follow, target.x, target.y, target.width, target.height, size])
+
+  useEffect(() => {
+    const el = host.current!
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && document.activeElement !== el) return
+      event.preventDefault()
+      const box = el.getBoundingClientRect()
+      const point = { x: event.clientX - box.left, y: event.clientY - box.top }
+      const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : 1)
+      const factor = Math.exp(-clamp(pixels, -120, 120) * (event.ctrlKey ? 0.008 : 0.0022))
+      setManual(zoomAt(latest.current, point, factor))
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
+
+  const zoomBy = useCallback((factor: number) => {
+    const { x, y, k } = latest.current
+    // Zoom around the current step if following it, otherwise around the middle.
+    const point = follow
+      ? { x: (target.x + target.width / 2) * k + x, y: (target.y + target.height / 2) * k + y }
+      : { x: size.w / 2, y: size.h / 2 }
+    setManual(zoomAt(latest.current, point, factor))
+  }, [size, follow, target])
+
+  const local = (event: PointerEvent): Point => {
+    const box = host.current!.getBoundingClientRect()
+    return { x: event.clientX - box.left, y: event.clientY - box.top }
+  }
+
+  const onPointerDown = (event: PointerEvent) => {
+    if (event.button !== 0) return
+    const point = local(event)
+    pointers.current.set(event.pointerId, point)
+    started.current = point
+  }
+
+  const onPointerMove = (event: PointerEvent) => {
+    const before = pointers.current.get(event.pointerId)
+    if (!before) return
+    const now = local(event)
+
+    if (pointers.current.size === 1 && !dragging) {
+      // A small wobble is still a click, not a drag.
+      const from = started.current!
+      if (Math.hypot(now.x - from.x, now.y - from.y) < 4) return
+    }
+    if (!dragging) {
+      setDragging(true)
+      setFollow(false)
+      host.current!.setPointerCapture(event.pointerId)
+    }
+
+    let next = latest.current
+    const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1]
+    if (other) {
+      const spread = (a: Point) => Math.max(1, Math.hypot(a.x - other.x, a.y - other.y))
+      const middle = (a: Point) => ({ x: (a.x + other.x) / 2, y: (a.y + other.y) / 2 })
+      const [m0, m1] = [middle(before), middle(now)]
+      next = zoomAt(next, m0, spread(now) / spread(before))
+      next = { ...next, x: next.x + m1.x - m0.x, y: next.y + m1.y - m0.y }
+    } else {
+      next = { ...next, x: next.x + now.x - before.x, y: next.y + now.y - before.y }
+    }
+    pointers.current.set(event.pointerId, now)
+    latest.current = next
+    setManual(next)
+  }
+
+  const onPointerEnd = (event: PointerEvent) => {
+    pointers.current.delete(event.pointerId)
+    if (pointers.current.size === 0) setDragging(false)
+  }
+
+  return (
+    <div className="pane">
+      <div
+        ref={host}
+        className="pane-surface"
+        tabIndex={0}
+        role="group"
+        aria-label={`${label}. Drag to move around.`}
+        data-dragging={dragging || undefined}
+        data-zoomed={manual ? true : undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onPointerLeave={onPointerEnd}
+      >
+        <svg width="100%" height="100%" aria-hidden="true">
+          {size.w > 0 && (
+            <g className="pane-world" style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})` }}>
+              {children}
+            </g>
+          )}
+        </svg>
+      </div>
+      <div className="pane-tools">
+        <button type="button" onClick={() => zoomBy(1 / 1.3)} aria-label="Zoom out">
+          <svg viewBox="0 0 16 16"><path d="M3 8h10" /></svg>
+        </button>
+        <button type="button" onClick={() => zoomBy(1.3)} aria-label="Zoom in">
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3v10" /></svg>
+        </button>
+        <button type="button" onClick={() => setManual(null)} aria-pressed={!manual}>Fit</button>
+        <button type="button" onClick={() => setFollow(!follow)} aria-pressed={follow} title="Keep the current step in sight when zoomed in">Follow</button>
+      </div>
+    </div>
+  )
+}

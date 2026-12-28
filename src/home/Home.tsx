@@ -1,3 +1,4 @@
+import { useTitle } from '../lib/useTitle'
 import { Cost } from './Cost'
 import { Definition } from './Definition'
 import { Everyday } from './Everyday'
@@ -8,6 +9,7 @@ import { Rules } from './Rules'
 import { Tools } from './Tools'
 
 export function Home() {
+  useTitle()
   return (
     <>
       <MoonDrop>

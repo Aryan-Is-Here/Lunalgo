@@ -1,6 +1,7 @@
 import { Action, Bracketed } from '../components/Action'
 import { FitStack } from '../components/FitStack'
 import { MoonSlot } from './MoonDrop'
+import { asset } from '../lib/asset'
 
 const tiles = [
   { img: 'cards', cut: 'ticket' },
@@ -14,7 +15,7 @@ export function Hero() {
     <section className="hero">
       {tiles.map(({ img, cut }, i) => (
         <div key={img} className={`tile tile-${i + 1}`}>
-          <div className={`cut cut-${cut}`}><img src={`/img/${img}.webp`} alt="" /></div>
+          <div className={`cut cut-${cut}`}><img src={asset(`img/${img}.webp`)} alt="" /></div>
         </div>
       ))}
       <div className="hero-center">

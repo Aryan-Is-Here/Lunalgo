@@ -4,7 +4,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 0 is done. **Next: Phase 1, Foundation.**
+- **Current phase:** 1 is done. **Next: Phase 2, Recurrence solver** (read `docs/solver.md`).
 - **Last updated:** 2026-12-28
 
 ## Goal
@@ -39,7 +39,7 @@ Every phase ends with tests, a browser check, an update to this file and a local
 
 - [x] Home page
 - [x] **0. Handoff:** these files and a local git repository
-- [ ] **1. Foundation:** inner-page theme, routes, step engine, player controls, code panel, zoom pane, algorithm page template, GitHub Pages setup. Prove it with merge sort end to end
+- [x] **1. Foundation:** inner-page theme, routes, step engine, player controls, code panel, zoom pane, algorithm page template, GitHub Pages setup. Prove it with merge sort end to end
 - [ ] **2. Recurrence solver:** all forms, three methods, cost derivations
 - [ ] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
 - [ ] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
@@ -51,16 +51,12 @@ Every phase ends with tests, a browser check, an update to this file and a local
 
 Publishing can start any time after Phase 1, with later sections marked as coming.
 
-### Phase 1 checklist
+### What Phase 1 left ready to reuse
 
-- [ ] Add `katex`, `d3-hierarchy`, `vitest`
-- [ ] Inner-page theme as a second set of role variables in `global.css`
-- [ ] `base: '/lunalgo/'` in Vite, matching router `basename`, and hard-coded `/img/...` paths fixed in `Nav`, `MoonDrop`, `Hero`, `Everyday`
-- [ ] Routes: `/algorithms`, `/algorithms/:section`, `/algorithms/:section/:id`, loaded on demand
-- [ ] Engine, player, code panel, zoom pane, algorithm page template
-- [ ] Merge sort, with tests
-- [ ] Build script: `index.html` per known route plus `404.html`
-- [ ] GitHub Actions workflow: test, build, publish
+- **Player** (`usePlayer`, `Controls`): takes any list of frames. The solver should use it for stepping through a derivation.
+- **`Tex`** renders math. **`ZoomPane`** and `layoutTree` draw any tree, including the solver's recursion tree.
+- **Merge sort** is the pattern for the other 30. "Adding an algorithm" in `docs/algorithms.md` has the steps.
+- Its solver button already opens `/recurrence-relations?algorithm=merge-sort`. That page is still a placeholder.
 
 ## Project map
 
@@ -69,15 +65,24 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | Path | What it holds |
 |---|---|
 | `src/site.ts` | Name and contact links used by the footer |
-| `src/App.tsx` | Routes |
-| `src/components/` | `Action` (button), `FitStack` (poster headline), `Tabs` (keyboard-ready tabs), `ShapeDefs` (cut-out shapes), `Nav`, `Footer` |
+| `src/App.tsx` | Routes, loaded on demand, and the inner-page theme switch |
+| `src/components/` | `Action` (button), `FitStack` (poster headline), `Tabs` (keyboard-ready tabs), `ShapeDefs` (cut-out shapes), `Tex` (math), `LoadGuard` (failed page load), `Nav`, `Footer` |
 | `src/home/` | Home page sections. `MoonDrop` moves the moon between headlines, `usePopIn` springs cards in once |
-| `src/pages/NextUp.tsx` | Placeholder for pages not built yet |
+| `src/pages/` | `Listing` (all algorithms, one section), `AlgorithmPage` (template), `NextUp` (placeholder and 404) |
+| `src/engine/` | Types, frame recorder, number input, code tags, `usePlayer` |
+| `src/views/` | `ZoomPane`, `CellRow` (array cells), `layout.ts` (tree layout) |
+| `src/visualizer/` | Input bar, stage, controls, code panel |
+| `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
+| `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
+| `tests/` | `algorithms.test.ts` holds checks every algorithm must pass, `compile.ts` runs the code samples |
 | `src/styles/global.css` | Palette, role variables, shared components |
-| `src/styles/home.css` | Home page only |
+| `src/styles/home.css` | Home page, plus `.lede` and `.next-up` |
+| `src/styles/inner.css` | Inner pages and the visualizer |
 | `scripts/duotone.mjs` | Recolors photos from `assets-src/originals/` into `public/img/`. Run with `npm run images` |
+| `scripts/pages.mjs` | After a build, writes `index.html` for every route and `404.html` |
+| `.github/workflows/deploy.yml` | Tests, builds and publishes on each push to `main` |
 
-Planned: `src/engine/`, `src/views/`, `src/algorithms/<section>/<id>/`, `src/solver/`.
+Planned: `src/solver/`.
 
 ## Conventions
 
@@ -88,19 +93,22 @@ Planned: `src/engine/`, `src/views/`, `src/algorithms/<section>/<id>/`, `src/sol
 - **Fonts:** Anton for tall headlines and labels, Archivo (width 125, weight 900) for wide ones, Archivo for text. Archivo has no Greek letters, so Θ and other math go through KaTeX.
 - **Headlines** pair a claim with an aside in brackets, one wide line and one tall line, through `FitStack`.
 - **Copy:** plain, short, US spelling.
+- **Files in `public/`:** use `asset('img/x.webp')`, never `/img/x.webp`. The site lives under `/lunalgo/`.
+- **Scroll wheel** zooms a drawing only after clicking it or with Ctrl held, so it never traps page scrolling.
 
 ## Working notes
 
-- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180. Or `npm run dev`.
-- `npm run build` type-checks, then builds.
-- `g++`, `gcc` and JDK 17 are installed, so the C++, C and Java samples can be compiled and run in tests.
+- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
+- `npm run build` type-checks, builds, then writes the route pages. `npm test` takes a few seconds, including compiling the samples.
+- `g++`, `gcc` and JDK 17 are installed, so tests compile and run the C++, C and Java samples. A missing compiler skips them locally and fails on GitHub.
 - The browser pane can pause CSS transitions between tool calls. Wait, then take a screenshot, before trusting a computed color.
 
 ## Waiting on the user
 
-- Create the public GitHub repository `lunalgo` before the first push. Address: `https://aryan-is-here.github.io/lunalgo/`. Ask before pushing.
+- Create the public GitHub repository `lunalgo` before the first push, then set Settings, Pages, Source to "GitHub Actions". Address: `https://aryan-is-here.github.io/lunalgo/`. Ask before pushing.
 - `src/site.ts` holds a phone number and email, and commits carry the git author email. All become public, including in git history, on the first push. Confirm once more at that point.
 
 ## Known issues
 
-None.
+- The publish workflow has not run yet, since nothing is pushed. The build was checked locally on a server that behaves like GitHub Pages.
+- Pinch zoom was tested with simulated touches only, not on a real phone.
