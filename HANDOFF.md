@@ -107,11 +107,10 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 
 ## Waiting on the user
 
-- In the repository's Settings, Pages, set Source to "GitHub Actions" so the publish workflow can run. Address: `https://aryan-is-here.github.io/Lunalgo/`.
+- Nothing blocking. The site is live at `https://aryan-is-here.github.io/Lunalgo/`.
 - Every push to `main` publishes the site. Ask before pushing.
 - The phone number was removed from the site and from git history before the first push. Don't add it back. The email in `src/site.ts` is public on purpose.
 
 ## Known issues
 
-- The publish workflow has not been seen to finish yet. The build was checked locally on a server that behaves like GitHub Pages.
 - Pinch zoom was tested with simulated touches only, not on a real phone.
