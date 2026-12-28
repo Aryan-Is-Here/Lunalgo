@@ -20,11 +20,11 @@ export const sections: Section[] = [
     idea: 'Arrange items from smallest to largest. Some of these compare pairs of items, others count digits or buckets and skip comparing.',
     entries: [
       { id: 'merge-sort', name: 'Merge sort', job: 'Sort each half, then zip the halves together.', time: 'O(n log n)', load: () => import('./sorting/merge-sort') },
-      { id: 'quick-sort', name: 'Quick sort', job: 'Smaller to the left of a pivot, larger to the right, repeat.', time: 'O(n^2)' },
-      { id: 'heap-sort', name: 'Heap sort', job: 'Keep the largest on top of a heap and take it off, over and over.', time: 'O(n log n)' },
-      { id: 'counting-sort', name: 'Counting sort', job: 'Count how often each value appears, then write them back in order.', time: 'O(n + k)' },
-      { id: 'radix-sort', name: 'Radix sort', job: 'Sort by the last digit, then the next, until none are left.', time: 'O(d(n + k))' },
-      { id: 'bucket-sort', name: 'Bucket sort', job: 'Scatter items into ranges, sort each range, gather them up.', time: 'O(n^2)' },
+      { id: 'quick-sort', name: 'Quick sort', job: 'Smaller to the left of a pivot, larger to the right, repeat.', time: 'O(n^2)', load: () => import('./sorting/quick-sort') },
+      { id: 'heap-sort', name: 'Heap sort', job: 'Keep the largest on top of a heap and take it off, over and over.', time: 'O(n log n)', load: () => import('./sorting/heap-sort') },
+      { id: 'counting-sort', name: 'Counting sort', job: 'Count how often each value appears, then write them back in order.', time: 'O(n + k)', load: () => import('./sorting/counting-sort') },
+      { id: 'radix-sort', name: 'Radix sort', job: 'Sort by the last digit, then the next, until none are left.', time: 'O(d(n + k))', load: () => import('./sorting/radix-sort') },
+      { id: 'bucket-sort', name: 'Bucket sort', job: 'Scatter items into ranges, sort each range, gather them up.', time: 'O(n^2)', load: () => import('./sorting/bucket-sort') },
     ],
   },
   {

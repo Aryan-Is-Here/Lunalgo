@@ -1,12 +1,16 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import { Tabs } from '../components/Tabs'
 import { readCode, tokenize } from '../engine/code'
-import { languageNames, languages, type Frame, type Language } from '../engine/types'
+import { languageNames, languages, type Frame, type Language, type Sources } from '../engine/types'
 
 const tabs = languages.map((id) => ({ id, label: languageNames[id] }))
 
-export function CodePanel({ code, frame }: { code: Record<Language, string>; frame: Frame<unknown> }) {
-  const [language, setLanguage] = useState<Language>('cpp')
+export function CodePanel({ code, frame, language, onLanguage }: {
+  code: Sources
+  frame: Frame<unknown>
+  language: Language
+  onLanguage: (language: Language) => void
+}) {
   const lines = useMemo(
     () => readCode(code[language]).map((line) => ({ ...line, tokens: tokenize(line.text) })),
     [code, language],
@@ -28,7 +32,7 @@ export function CodePanel({ code, frame }: { code: Record<Language, string>; fra
 
   return (
     <section className="code-panel" aria-label="Code">
-      <Tabs className="code-tabs" label="Language" panel="code" items={tabs} value={language} onChange={(id) => setLanguage(id as Language)} />
+      <Tabs className="code-tabs" label="Language" panel="code" items={tabs} value={language} onChange={(id) => onLanguage(id as Language)} />
       <ol ref={list} className="code-lines" role="tabpanel" id="code" aria-labelledby={`code-${language}`} tabIndex={0}>
         {lines.map((line, i) => (
           <li key={i} className={line.tag === frame.tag ? 'on' : undefined} aria-current={line.tag === frame.tag || undefined}>

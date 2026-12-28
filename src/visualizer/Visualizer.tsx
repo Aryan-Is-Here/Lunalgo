@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import type { AnyAlgorithm } from '../engine/types'
+import type { AnyAlgorithm, Language } from '../engine/types'
 import { usePlayer } from '../engine/usePlayer'
 import { CodePanel } from './CodePanel'
 import { Controls } from './Controls'
@@ -7,16 +7,23 @@ import { InputBar } from './InputBar'
 
 export function Visualizer({ algorithm }: { algorithm: AnyAlgorithm }) {
   const [run, setRun] = useState({ id: 0, input: algorithm.input.initial })
+  const [language, setLanguage] = useState<Language>('cpp')
+  const options = algorithm.input.fields.some((field) => field.options)
   return (
-    <section className="visualizer" id="visualizer" aria-label="Visualizer">
+    <section className="visualizer" id="visualizer" aria-label="Visualizer" data-options={options || undefined}>
       <InputBar spec={algorithm.input} onRun={(input) => setRun((now) => ({ id: now.id + 1, input }))} />
       {/* A new input starts over: step 1, paused, zoomed to fit. */}
-      <Stage key={run.id} algorithm={algorithm} input={run.input} />
+      <Stage key={run.id} algorithm={algorithm} input={run.input} language={language} onLanguage={setLanguage} />
     </section>
   )
 }
 
-function Stage({ algorithm, input }: { algorithm: AnyAlgorithm; input: unknown }) {
+function Stage({ algorithm, input, language, onLanguage }: {
+  algorithm: AnyAlgorithm
+  input: unknown
+  language: Language
+  onLanguage: (language: Language) => void
+}) {
   const frames = useMemo(() => algorithm.run(input), [algorithm, input])
   const player = usePlayer(frames.length)
   const area = useRef<HTMLDivElement>(null)
@@ -38,7 +45,7 @@ function Stage({ algorithm, input }: { algorithm: AnyAlgorithm; input: unknown }
         </ul>
       </div>
       <Controls player={player} area={area} />
-      <CodePanel code={code} frame={frame} />
+      <CodePanel code={typeof code === 'function' ? code(input) : code} frame={frame} language={language} onLanguage={onLanguage} />
     </div>
   )
 }

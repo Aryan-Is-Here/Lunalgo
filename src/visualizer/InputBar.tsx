@@ -1,31 +1,42 @@
 import { useState, type FormEvent } from 'react'
-import type { InputSpec } from '../engine/types'
+import type { FieldValues, InputSpec } from '../engine/types'
 
 /** Typed input with a Run button, or a random one. Bad input explains itself and keeps the last run on screen. */
 export function InputBar<Input>({ spec, onRun }: { spec: InputSpec<Input>; onRun: (input: Input) => void }) {
   const [values, setValues] = useState(() => spec.format(spec.initial))
   const [error, setError] = useState<string | null>(null)
 
-  const run = (event: FormEvent) => {
-    event.preventDefault()
-    const result = spec.parse(values)
-    setError(result.ok ? null : result.error)
-    if (!result.ok) return
-    setValues(spec.format(result.value))
-    onRun(result.value)
-  }
-
-  const randomize = () => {
-    const input = spec.random()
+  const start = (input: Input) => {
     setValues(spec.format(input))
     setError(null)
     onRun(input)
   }
 
+  const run = (event: FormEvent) => {
+    event.preventDefault()
+    const result = spec.parse(values)
+    if (!result.ok) return setError(result.error)
+    start(result.value)
+  }
+
+  const pick = (next: FieldValues) => {
+    const result = spec.parse(next)
+    start(result.ok ? result.value : (spec.adapt ?? spec.random)(next))
+  }
+
   return (
     <form className="input-bar" onSubmit={run} noValidate>
-      {spec.fields.map((field) => (
-        <label key={field.id}>
+      {spec.fields.map((field) => field.options && (
+        <div key={field.id} className="options" role="group" aria-label={field.label}>
+          {field.options.map((option) => (
+            <button key={option.value} type="button" aria-pressed={values[field.id] === option.value} onClick={() => pick({ ...values, [field.id]: option.value })}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      ))}
+      {spec.fields.map((field) => !field.options && (field.shown?.(values) ?? true) && (
+        <label key={field.id} data-short={field.short}>
           <span><strong>{field.label}</strong> {field.hint}</span>
           <input
             type="text"
@@ -39,7 +50,7 @@ export function InputBar<Input>({ spec, onRun }: { spec: InputSpec<Input>; onRun
         </label>
       ))}
       <button type="submit" className="ctl ctl-play">Run</button>
-      <button type="button" className="ctl" onClick={randomize}>Random</button>
+      <button type="button" className="ctl" onClick={() => start(spec.random(values))}>Random</button>
       <p className="input-error" id="input-error" role="alert">{error}</p>
     </form>
   )

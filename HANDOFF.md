@@ -4,7 +4,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 2 is done. **Next: Phase 3, Sorting** (read `docs/algorithms.md`).
+- **Current phase:** 3 is done. **Next: Phase 4, Divide and Conquer** (read `docs/algorithms.md`).
 - **Last updated:** 2026-12-28
 
 ## Goal
@@ -41,7 +41,7 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] **0. Handoff:** these files and a local git repository
 - [x] **1. Foundation:** inner-page theme, routes, step engine, player controls, code panel, zoom pane, algorithm page template, GitHub Pages setup. Prove it with merge sort end to end
 - [x] **2. Recurrence solver:** all forms, three methods, cost derivations
-- [ ] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
+- [x] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
 - [ ] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
 - [ ] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
 - [ ] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman

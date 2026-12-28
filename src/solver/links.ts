@@ -1,4 +1,4 @@
-import { countingSort, type Cost } from './costs'
+import { bucketSort, buildHeap, countingSort, heapSort, radixSort, type Cost } from './costs'
 
 /** What an algorithm's solver button opens: recurrences, loop counts, or both. */
 export type LinkItem = { label?: string } & ({ recurrence: string } | { cost: Cost })
@@ -15,12 +15,20 @@ export const links: Record<string, SolverLink> = {
     items: [{ label: 'Worst case', recurrence: 'T(n-1) + n' }, { label: 'Best case', recurrence: '2T(n/2) + n' }],
   },
   'heap-sort': {
-    note: 'Sinking one item: a constant number of comparisons, then one call on a subtree that holds at most two thirds of the heap.',
-    items: [{ label: 'max_heapify', recurrence: 'T(2n/3) + 1' }],
+    note: 'Sinking one item is a recurrence: a few comparisons, then one call on a subtree with at most two thirds of the heap. Building the heap and sorting are loops around it.',
+    items: [{ label: 'Max-heapify', recurrence: 'T(2n/3) + 1' }, { label: 'Build heap', cost: buildHeap }, { label: 'Heap sort', cost: heapSort }],
   },
   'counting-sort': {
     note: 'No calls to itself, so no recurrence. Count how often each loop runs instead.',
     items: [{ cost: countingSort }],
+  },
+  'radix-sort': {
+    note: 'One counting sort for each digit. Count how often each line runs over all the passes.',
+    items: [{ cost: radixSort }],
+  },
+  'bucket-sort': {
+    note: 'Scattering and gathering are plain loops. What the sorting in between costs depends on how evenly the items spread.',
+    items: [{ cost: bucketSort }],
   },
   'convex-hull': {
     note: 'Finding the farthest point takes n steps. The cost then depends on how evenly that point splits the rest.',

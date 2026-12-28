@@ -18,17 +18,33 @@ export type Frame<State> = {
 
 export const languages = ['cpp', 'java', 'c'] as const
 export type Language = (typeof languages)[number]
+export type Sources = Record<Language, string>
 export const languageNames: Record<Language, string> = { cpp: 'C++', java: 'Java', c: 'C' }
 
 export type Parsed<Input> = { ok: true; value: Input } | { ok: false; error: string }
 export type FieldValues = Record<string, string>
 
+export type Field = {
+  id: string
+  label: string
+  hint: string
+  /** Buttons to pick from instead of a text box. Picking one runs it at once. */
+  options?: { value: string; label: string }[]
+  /** A box for a single number. */
+  short?: boolean
+  /** Hides a field that the picked option has no use for. */
+  shown?: (values: FieldValues) => boolean
+}
+
 export type InputSpec<Input> = {
-  fields: { id: string; label: string; hint: string }[]
+  fields: Field[]
   initial: Input
   format: (input: Input) => FieldValues
   parse: (values: FieldValues) => Parsed<Input>
-  random: () => Input
+  /** Keeps the picked options in `now`, if given. */
+  random: (now?: FieldValues) => Input
+  /** An input for a newly picked option that the typed values don’t fit. Random if missing. */
+  adapt?: (values: FieldValues) => Input
 }
 
 export type ViewProps<State> = { frame: Frame<State>; frames: Frame<State>[] }
@@ -43,7 +59,7 @@ export type Algorithm<Input, State> = {
   costs: { label: string; tex: string; why: string }[]
   input: InputSpec<Input>
   run: (input: Input) => Frame<State>[]
-  code: Record<Language, string>
+  code: Sources | ((input: Input) => Sources)
   View: ComponentType<ViewProps<State>>
   legend: { mark: string; label: string }[]
 }

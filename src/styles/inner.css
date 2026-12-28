@@ -53,17 +53,22 @@
 
 /* Visualizer: sized so input, picture, controls and code share one screen */
 .visualizer { max-width: 1480px; margin: clamp(72px, 8vw, 120px) auto 0; scroll-margin-top: 0; }
+.visualizer[data-options] { --taken: 438px; }
 .input-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
 .input-bar label { flex: 1 1 260px; display: grid; gap: 5px; font-size: 15px; }
 .input-bar input { width: 100%; height: 46px; padding: 0 16px; border: 2px solid var(--wine); border-radius: 13px; background: var(--white); color: var(--wine); font: 600 18px/1 var(--body); font-variant-numeric: tabular-nums; }
 .input-bar input[aria-invalid] { border-color: var(--red); }
+.input-bar label[data-short] { flex: 0 1 150px; }
+.options { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.options button { min-height: 38px; padding: 0 14px; border: 2px solid var(--wine); border-radius: 11px; font: 600 15px/1 var(--body); white-space: nowrap; transition: background-color var(--fast) var(--snap), color var(--fast) var(--snap); }
+.options [aria-pressed='true'] { background: var(--wine); color: var(--blush); }
 .input-error { flex-basis: 100%; font-weight: 700; }
 .input-error:empty { display: none; }
 
 .player { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr); grid-template-rows: auto auto auto; gap: 0 16px; margin-top: 12px; }
 .player > :not(.code-panel) { grid-column: 1; }
 .message { min-height: 2.5em; display: flex; align-items: center; font-weight: 700; font-size: 20px; line-height: 1.25; text-wrap: pretty; }
-.stage { position: relative; height: clamp(300px, calc(100svh - 392px), 640px); margin-top: 6px; border-radius: 28px; background: var(--white); color: var(--wine); overflow: hidden; }
+.stage { position: relative; height: clamp(300px, calc(100svh - var(--taken, 392px)), 640px); margin-top: 6px; border-radius: 28px; background: var(--white); color: var(--wine); overflow: hidden; }
 .pane, .pane-surface { height: 100%; }
 .pane-surface { cursor: grab; touch-action: pan-y; user-select: none; border-radius: 28px; }
 .pane-surface[data-zoomed] { touch-action: none; }
@@ -80,15 +85,28 @@
 .legend svg { width: 16px; height: 16px; }
 
 /* Cells: every state differs in fill or outline, not only in hue */
-.cell rect { fill: var(--blush); stroke: var(--wine); stroke-width: 1.5; transition: fill var(--fast) var(--snap); }
+.cell :is(rect, circle) { fill: var(--blush); stroke: var(--wine); stroke-width: 1.5; transition: fill var(--fast) var(--snap); }
 .cell-value { fill: var(--wine); font: 700 18px/1 var(--body); text-anchor: middle; font-variant-numeric: tabular-nums; }
-.cell-active rect { fill: var(--red); stroke-width: 3; }
-.cell-done rect { fill: var(--wine); }
+.cell-active :is(rect, circle) { fill: var(--red); stroke-width: 3; }
+.cell-done :is(rect, circle) { fill: var(--wine); }
+.digit { opacity: 0.45; }
+.digit-on { font-weight: 900; }
 .cell-active .cell-value, .cell-done .cell-value { fill: var(--white); }
-.cell-stale rect, .cell-gone rect { fill: var(--white); stroke-dasharray: 4 4; }
+.cell-pivot :is(rect, circle) { fill: var(--white); stroke: var(--red); stroke-width: 4; }
+.cell-stale :is(rect, circle), .cell-gone :is(rect, circle) { fill: var(--white); stroke-dasharray: 4 4; }
 .cell-stale .cell-value { opacity: 0.55; }
 .cell-gone { opacity: 0.45; }
 .cell-index { fill: var(--wine); font: 500 11px/1 var(--body); text-anchor: middle; }
+.cell circle ~ .cell-index { stroke: var(--white); stroke-width: 4; paint-order: stroke; }
+.row-label { fill: var(--wine); font: 600 15px/1 var(--mono); text-anchor: end; }
+.bucket { fill: none; stroke: var(--wine); stroke-width: 2; }
+.cell-active > .bucket { stroke: var(--red); stroke-width: 4; }
+.span path { fill: none; stroke: var(--wine); stroke-width: 2; }
+.span text { fill: var(--wine); font: 700 13px/1 var(--body); text-anchor: middle; }
+.bar > rect { fill: var(--blush); stroke: var(--wine); stroke-width: 1.5; transition: fill var(--fast) var(--snap); }
+.bar-active > rect { fill: var(--red); }
+.bar-done > rect { fill: var(--wine); }
+.bar circle { fill: var(--white); stroke: var(--wine); stroke-width: 1.5; }
 .pointer { transition: transform var(--fast) var(--snap); fill: var(--red); }
 .pointer text { fill: var(--wine); font: 800 15px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 5; paint-order: stroke; }
 .edge { fill: none; stroke: var(--wine); stroke-width: 1.5; }
@@ -149,6 +167,7 @@
   .algo-costs th, .algo-costs td, .algo-costs td:nth-child(2) { width: auto; padding: 0; border: 0; }
   .algo-costs td:last-child { grid-column: 1 / -1; padding: 0; }
   .input-bar label { flex-basis: 100%; }
+  .input-bar label[data-short] { flex: 1 1 40%; }
   .input-bar .ctl { flex: 1; }
   .message { font-size: 18px; min-height: 3.75em; }
   .controls-buttons { flex: 1 0 100%; }

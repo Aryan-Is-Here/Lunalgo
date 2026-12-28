@@ -35,7 +35,7 @@ export function MergeSortView({ frame, frames }: ViewProps<MergeSortState>) {
       : box(active),
   )
 
-  const cellsOf = (call: Call): { cells: Cell[]; pointers?: Pointer[]; arrival?: Arrival } => {
+  const cellsOf = (call: Call): { cells: Cell[]; pointers?: Pointer[]; arrivals?: Arrival[] } => {
     const paint = (mark: (i: number) => Mark) => call.values.map((value, i) => ({ value, mark: mark(i) }))
 
     if (merge && call.id === merge.parent) {
@@ -49,7 +49,7 @@ export function MergeSortView({ frame, frames }: ViewProps<MergeSortState>) {
       return {
         cells: paint((i) => (i >= written ? 'stale' : i === written - 1 && merge.moved ? 'active' : 'done')),
         pointers: written < call.values.length ? [{ at: written, label: 'k' }] : [],
-        arrival: arrival ?? undefined,
+        arrivals: arrival ? [arrival] : [],
       }
     }
     if (merge && (call.id === merge.left || call.id === merge.right)) {
