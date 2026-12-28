@@ -4,7 +4,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 1 is done. **Next: Phase 2, Recurrence solver** (read `docs/solver.md`).
+- **Current phase:** 2 is done. **Next: Phase 3, Sorting** (read `docs/algorithms.md`).
 - **Last updated:** 2026-12-28
 
 ## Goal
@@ -40,7 +40,7 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] Home page
 - [x] **0. Handoff:** these files and a local git repository
 - [x] **1. Foundation:** inner-page theme, routes, step engine, player controls, code panel, zoom pane, algorithm page template, GitHub Pages setup. Prove it with merge sort end to end
-- [ ] **2. Recurrence solver:** all forms, three methods, cost derivations
+- [x] **2. Recurrence solver:** all forms, three methods, cost derivations
 - [ ] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
 - [ ] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
 - [ ] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
@@ -51,12 +51,12 @@ Every phase ends with tests, a browser check, an update to this file and a local
 
 Publishing can start any time after Phase 1, with later sections marked as coming.
 
-### What Phase 1 left ready to reuse
+### Ready to reuse
 
-- **Player** (`usePlayer`, `Controls`): takes any list of frames. The solver should use it for stepping through a derivation.
-- **`Tex`** renders math. **`ZoomPane`** and `layoutTree` draw any tree, including the solver's recursion tree.
 - **Merge sort** is the pattern for the other 30. "Adding an algorithm" in `docs/algorithms.md` has the steps.
-- Its solver button already opens `/recurrence-relations?algorithm=merge-sort`. That page is still a placeholder.
+- **Player** (`usePlayer`, `Controls`), **`ZoomPane`** with `layoutTree`, and **`Tex`** serve both the visualizers and the solver.
+- **Solver links:** `src/solver/links.ts` already holds the recurrence of every algorithm that has one. Those pages only need building.
+- **Cost derivations:** the view works, proven with counting sort (`?algorithm=counting-sort`). The other loop counts are written in `src/solver/costs.ts` together with each algorithm, so they match its code.
 
 ## Project map
 
@@ -68,21 +68,21 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/App.tsx` | Routes, loaded on demand, and the inner-page theme switch |
 | `src/components/` | `Action` (button), `FitStack` (poster headline), `Tabs` (keyboard-ready tabs), `ShapeDefs` (cut-out shapes), `Tex` (math), `LoadGuard` (failed page load), `Nav`, `Footer` |
 | `src/home/` | Home page sections. `MoonDrop` moves the moon between headlines, `usePopIn` springs cards in once |
-| `src/pages/` | `Listing` (all algorithms, one section), `AlgorithmPage` (template), `NextUp` (placeholder and 404) |
+| `src/pages/` | `Listing` (all algorithms, one section), `AlgorithmPage` (template), `SolverPage`, `NextUp` (placeholder and 404) |
+| `src/solver/` | Solver logic without UI: parser, classifier, one module per method, numeric checks, algorithm links, loop counts |
+| `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
 | `src/engine/` | Types, frame recorder, number input, code tags, `usePlayer` |
 | `src/views/` | `ZoomPane`, `CellRow` (array cells), `layout.ts` (tree layout) |
 | `src/visualizer/` | Input bar, stage, controls, code panel |
 | `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
 | `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
-| `tests/` | `algorithms.test.ts` holds checks every algorithm must pass, `compile.ts` runs the code samples |
+| `tests/` | `algorithms.test.ts` holds checks every algorithm must pass, `compile.ts` runs the code samples, `recurrences.ts` lists textbook recurrences with their answers |
 | `src/styles/global.css` | Palette, role variables, shared components |
 | `src/styles/home.css` | Home page, plus `.lede` and `.next-up` |
-| `src/styles/inner.css` | Inner pages and the visualizer |
+| `src/styles/inner.css`, `solver.css` | Inner pages and the visualizer, the solver |
 | `scripts/duotone.mjs` | Recolors photos from `assets-src/originals/` into `public/img/`. Run with `npm run images` |
 | `scripts/pages.mjs` | After a build, writes `index.html` for every route and `404.html` |
 | `.github/workflows/deploy.yml` | Tests, builds and publishes on each push to `main` |
-
-Planned: `src/solver/`.
 
 ## Conventions
 

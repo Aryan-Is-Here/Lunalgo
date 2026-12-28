@@ -1,0 +1,103 @@
+/* The recurrence solver and cost derivations */
+.solver { max-width: 1480px; margin: clamp(56px, 6vw, 90px) auto 0; }
+.solver h3 { font-size: 24px; }
+.from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 26px; }
+.from h2 { font: 400 clamp(32px, 3vw, 42px)/1 var(--tall); text-transform: uppercase; letter-spacing: 0.01em; color: var(--display); }
+.from h2 a { text-decoration: underline 3px; text-underline-offset: 6px; }
+.from p { flex: 1 1 320px; max-width: 70ch; text-wrap: pretty; }
+
+.ask-label { display: flex; align-items: center; gap: 4px 16px; min-height: 40px; font-size: 16px; }
+.ask-label .tex { font-size: 18px; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 38px; padding: 0 13px; border: 2px solid var(--wine); border-radius: 11px; font: 600 15px/1 var(--body); white-space: nowrap; transition: background-color var(--fast) var(--snap), color var(--fast) var(--snap); }
+.chips [aria-pressed='true'] { background: var(--wine); color: var(--blush); }
+.ask + .chips { margin-top: 10px; }
+
+.verdict { display: grid; grid-template-columns: 1.5fr 1fr; margin-top: 34px; border-radius: 28px; background: var(--wine); color: var(--white); overflow: hidden; }
+.verdict > div { min-width: 0; padding: 20px clamp(18px, 2.4vw, 34px) 24px; }
+.verdict > div + div { background: var(--red); --focus: var(--white); }
+.verdict p { margin-bottom: 12px; color: var(--blush); font: 400 18px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; }
+.verdict > div + div p { color: var(--white); }
+.verdict .tex { display: block; overflow-x: auto; overflow-y: hidden; padding: 4px 0; font-size: clamp(20px, 2vw, 28px); scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+.read-notes { margin-top: 12px; font-size: 16px; }
+
+.methods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; }
+.methods button { min-height: 46px; padding: 0 18px; border: 2px solid var(--wine); border-radius: 13px; font: 400 18px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; transition: background-color var(--fast) var(--snap), color var(--fast) var(--snap); }
+.methods [aria-selected='true'] { background: var(--wine); color: var(--blush); }
+@media (hover: hover) {
+  .chips button:hover, .methods button:hover { background: var(--burgundy); color: var(--white); }
+}
+.no-fit { display: grid; justify-items: start; align-content: center; gap: 14px; min-height: 300px; margin-top: 12px; padding: 32px clamp(20px, 4vw, 56px); border: 2px dashed var(--wine); border-radius: 28px; }
+.no-fit p { max-width: 56ch; font-size: 20px; text-wrap: pretty; }
+
+/* Derivation on the left, its picture or numbers on the right */
+.solve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; margin-top: 12px; }
+.solve[data-solo] { grid-template-columns: minmax(0, 1fr); }
+.solve > :not(.solve-side) { grid-column: 1; }
+.solve-side { grid-column: 2; grid-row: 1 / 3; min-height: 0; }
+.sheet { position: relative; height: clamp(320px, calc(100svh - 285px), 640px); padding: 16px; border-radius: 28px; background: var(--white); color: var(--wine); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--wine) transparent; }
+.sheet:focus-visible { outline-offset: -5px; }
+.sheet li { padding: 13px 18px; border-radius: 16px; }
+.sheet li[aria-current] { background: var(--blush); }
+.sheet p { max-width: 64ch; text-wrap: pretty; }
+/* Long formulas may still break between their terms. */
+.together { white-space: nowrap; }
+.together .tex { white-space: normal; }
+.line-math { margin-top: 8px; padding: 3px 0; overflow-x: auto; overflow-y: hidden; font-size: 19px; scrollbar-width: thin; }
+.sheet .line-fail { border: 2px dashed var(--red); }
+.sheet .line-answer, .sheet .line-answer[aria-current] { background: var(--wine); color: var(--white); }
+.line-answer .line-math { font-size: 24px; }
+
+.solve-tree { position: relative; height: 100%; border-radius: 28px; background: var(--white); color: var(--wine); overflow: hidden; }
+.tree-row text { fill: var(--wine); font: 600 16px/1 var(--body); font-variant-numeric: tabular-nums; }
+.tree-row .cell-active text { fill: var(--white); font-weight: 700; }
+.tree-row .cell-done text { fill: var(--white); }
+.tree-head { fill: var(--wine); font: 500 14px/1 var(--body); }
+.tree-row-on .tree-name, .tree-row-on .tree-total { font-weight: 800; }
+.cell-value .raised { font-size: 0.72em; }
+.tree-total .raised { font-size: 0.72em; }
+.tree-skip { stroke-dasharray: 2 6; stroke-width: 3; }
+
+.side { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 2.2vw, 32px); border-radius: 28px; background: var(--wine); color: var(--white); --focus: var(--white); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--blush) transparent; }
+.side h3 { color: var(--blush); }
+.side > p { max-width: 56ch; text-wrap: pretty; }
+.side-note { color: var(--blush); }
+.side table { width: 100%; border-collapse: collapse; }
+.levels { flex: 1; max-height: 460px; }
+.levels th { width: 3.4em; text-align: left; font: 400 18px/1 var(--tall); text-transform: uppercase; color: var(--blush); }
+.levels td { padding: 3px 0; height: 30px; }
+.levels td:last-child { width: 5.6em; text-align: right; font-size: 16px; white-space: nowrap; }
+.levels i { display: block; height: 100%; min-height: 24px; margin-inline: auto; border-radius: 8px; background: var(--blush); }
+.numbers th { padding: 0 0 10px; text-align: left; font-weight: 500; color: var(--blush); }
+.numbers td { padding: 9px 0; border-top: 1px solid var(--burgundy); font-variant-numeric: tabular-nums; }
+.numbers :is(th, td) + :is(th, td) { text-align: right; }
+.guess { display: flex; flex-wrap: wrap; gap: 8px; }
+.guess input { flex: 1 1 140px; min-width: 0; height: 46px; padding: 0 16px; border: 2px solid var(--white); border-radius: 13px; background: var(--white); color: var(--wine); font: 600 18px/1 var(--body); }
+.guess input[aria-invalid] { border-color: var(--red); }
+.guess .ctl:not(.ctl-play) { background: var(--burgundy); }
+.guess p { flex-basis: 100%; font-weight: 700; }
+.guess p:empty { display: none; }
+.runs td { padding: 13px 10px; border-top: 1px solid var(--burgundy); }
+.runs tr:first-child td { border-top: 0; }
+.runs strong, .runs code { display: block; }
+.runs code { margin-top: 4px; font: 400 14px/1.4 var(--mono); color: var(--blush); overflow-wrap: anywhere; }
+.runs td:last-child { width: 6em; text-align: right; font-size: 20px; white-space: nowrap; }
+.runs .on { background: var(--red); }
+.runs .on code { color: var(--white); }
+
+@media (max-width: 1000px) {
+  .solve { grid-template-columns: minmax(0, 1fr); }
+  .solve-side { grid-column: 1; grid-row: auto; margin-top: 18px; }
+  .solve-side:has(.solve-tree) { order: -1; height: 34svh; min-height: 240px; margin: 0 0 10px; }
+  .solve:has(.solve-tree) .sheet { height: clamp(200px, 30svh, 420px); }
+  .sheet { height: clamp(300px, 50svh, 560px); }
+  .side { height: auto; }
+}
+@media (max-width: 620px) {
+  .verdict { grid-template-columns: minmax(0, 1fr); }
+  .ask-label { flex-wrap: wrap; }
+  .sheet { padding: 10px; }
+  .sheet li { padding: 12px; }
+  .line-math { font-size: 17px; }
+  .methods button { flex: 1 1 auto; padding: 0 12px; }
+}

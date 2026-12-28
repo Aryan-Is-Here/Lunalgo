@@ -56,7 +56,22 @@ The tab still opens. It says why in one or two sentences and links to a method t
 
 ## Cost derivations
 
-For algorithms without a recurrence: list each loop or operation, how often it runs, its cost, then the sum and the bound. See the table in `docs/algorithms.md`.
+For algorithms without a recurrence: list each loop or operation, how often it runs, then the sum and the bound. A `Cost` in `src/solver/costs.ts` holds this, and `links.ts` attaches it to an algorithm. An algorithm can offer several items, mixing recurrences and loop counts, each with a label. See the table in `docs/algorithms.md`.
+
+## How the code is laid out
+
+| File in `src/solver/` | What it does |
+|---|---|
+| `fraction.ts`, `growth.ts` | Exact fractions, and growth as rate^n · n! · n^k · log^p n · (log log n)^q |
+| `parse.ts` | Text to calls and extra work, with messages for bad input. Also reads guesses |
+| `model.ts` | Sorts a recurrence into a form and solves it. This is the answer every method must reach |
+| `master.ts`, `characteristic.ts`, `tree.ts`, `substitution.ts` | One derivation each, as a list of `Step` |
+| `values.ts` | Runs the recurrence to get the numbers beside a derivation |
+| `costs.ts`, `links.ts` | Loop counts, algorithm links, examples, what Random picks from |
+
+- Step text holds math between dollar signs. `row` says how much of the tree or table to show.
+- `substitution.ts` picks its constants in `makePlan`. The tests check them numerically, so a wrong proof fails.
+- The address holds the input: `?r=` for a typed recurrence, `?algorithm=` with `&case=2` for the second item.
 
 ## Tests
 

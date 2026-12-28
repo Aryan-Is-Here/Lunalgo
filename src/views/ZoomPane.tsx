@@ -50,11 +50,13 @@ function zoomAt(view: View, point: Point, factor: number): View {
  * buttons, or scroll (after clicking it, or with Ctrl held) to zoom. A plain
  * scroll over an untouched pane still scrolls the page.
  */
-export function ZoomPane({ content, target, label, children }: {
+export function ZoomPane({ content, target, label, readable = READABLE, children }: {
   content: Box
   /** What the current step is about. Kept in sight while following. */
   target: Box
   label: string
+  /** On a phone, the smallest scale at which everything is still shown at once. */
+  readable?: number
   children: ReactNode
 }) {
   const host = useRef<HTMLDivElement>(null)
@@ -80,7 +82,7 @@ export function ZoomPane({ content, target, label, children }: {
       if (first && next.w) {
         first = false
         const fit = fitView(content, next)
-        if (next.w < NARROW && fit.k < READABLE) {
+        if (next.w < NARROW && fit.k < readable) {
           const k = START
           const centered = {
             k,

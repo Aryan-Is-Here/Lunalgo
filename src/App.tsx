@@ -5,15 +5,18 @@ import { LoadGuard } from './components/LoadGuard'
 import { Nav } from './components/Nav'
 import { ShapeDefs } from './components/ShapeDefs'
 import { Home } from './home/Home'
-import { NextUp, NotFound } from './pages/NextUp'
+import { NotFound } from './pages/NextUp'
 
+const SolverPage = lazy(() => import('./pages/SolverPage').then((m) => ({ default: m.SolverPage })))
 const AlgorithmsPage = lazy(() => import('./pages/Listing').then((m) => ({ default: m.AlgorithmsPage })))
 const SectionPage = lazy(() => import('./pages/Listing').then((m) => ({ default: m.SectionPage })))
 const AlgorithmPage = lazy(() => import('./pages/AlgorithmPage').then((m) => ({ default: m.AlgorithmPage })))
 
 function ScrollOnNavigate() {
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
   useEffect(() => {
+    // Set by pages that keep their input in the address without leaving.
+    if (state?.stay) return
     const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
@@ -43,14 +46,7 @@ export function App() {
           <Suspense fallback={<div className="loading" role="status"><span className="sr">Loading</span></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route
-                path="/recurrence-relations"
-                element={
-                  <NextUp title="Recurrence relations" aside="(solver)">
-                    Type a recurrence, pick a method, and follow the solution line by line. This page is being built next.
-                  </NextUp>
-                }
-              />
+              <Route path="/recurrence-relations" element={<SolverPage />} />
               <Route path="/algorithms" element={<AlgorithmsPage />} />
               <Route path="/algorithms/:section" element={<SectionPage />} />
               <Route path="/algorithms/:section/:id" element={<AlgorithmPage />} />

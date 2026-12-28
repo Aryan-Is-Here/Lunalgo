@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
 export const speeds = [0.5, 1, 2, 4]
-const BASE_MS = 1100
 
-/** Position in a list of frames, plus the clock that moves it. */
-export function usePlayer(length: number) {
+/** Position in a list of frames, plus the clock that moves it. `pace` is milliseconds per frame at normal speed. */
+export function usePlayer(length: number, pace = 1100) {
   const [at, setAt] = useState({ index: 0, forward: true })
   const [running, setRunning] = useState(false)
   const [speed, setSpeed] = useState(1)
@@ -30,9 +29,9 @@ export function usePlayer(length: number) {
 
   useEffect(() => {
     if (!playing) return
-    const timer = setTimeout(() => move((i) => i + 1), BASE_MS / speed)
+    const timer = setTimeout(() => move((i) => i + 1), pace / speed)
     return () => clearTimeout(timer)
-  }, [playing, at.index, speed, move])
+  }, [playing, at.index, speed, pace, move])
 
   // Reaching the end stops the clock, so stepping back doesn't start it again.
   useEffect(() => { if (atEnd) setRunning(false) }, [atEnd])

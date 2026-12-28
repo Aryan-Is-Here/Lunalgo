@@ -7,6 +7,9 @@ import { Tex } from '../components/Tex'
 import type { AnyAlgorithm } from '../engine/types'
 import { useTitle } from '../lib/useTitle'
 import { Visualizer } from '../visualizer/Visualizer'
+import { read } from '../solver'
+import { linkFor, type SolverLink } from '../solver/links'
+import { recurrenceTex } from '../solver/model'
 import { NextUp, NotFound } from './NextUp'
 
 // `use` needs the same promise on every render.
@@ -41,10 +44,31 @@ const Points = ({ title, items }: { title: string; items: string[] }) => (
   </section>
 )
 
+function WhereFrom({ id, link }: { id: string; link: SolverLink }) {
+  const recurrences = link.items.flatMap((item) => {
+    const result = 'recurrence' in item && read(item.recurrence)
+    return result && result.ok ? [{ label: item.label, tex: recurrenceTex(result.value.recurrence) }] : []
+  })
+  return (
+    <section className="algo-solver" aria-labelledby="solver-title">
+      <h2 id="solver-title">Where the cost comes from</h2>
+      {recurrences.length > 0 && (
+        <ul>
+          {recurrences.map((r) => <li key={r.tex}>{r.label && <strong>{r.label}</strong>}<Tex>{r.tex}</Tex></li>)}
+        </ul>
+      )}
+      <p>{link.note}</p>
+      <Action to={`/recurrence-relations?algorithm=${id}#solve`}>
+        {recurrences.length ? 'Solve this recurrence' : 'See the cost derivation'}
+      </Action>
+    </section>
+  )
+}
+
 function Loaded({ entry, section }: { entry: Entry; section: { id: string; name: string } }) {
   const { algorithm } = use(load(entry))
   const { hash } = useLocation()
-  const { solver } = algorithm
+  const link = linkFor(entry.id)
 
   // On a direct visit the target only exists once this page has loaded.
   useEffect(() => {
@@ -85,20 +109,7 @@ function Loaded({ entry, section }: { entry: Entry; section: { id: string; name:
 
       <Visualizer algorithm={algorithm} />
 
-      <section className="algo-solver" aria-labelledby="solver-title">
-        <h2 id="solver-title">Where the cost comes from</h2>
-        {solver.kind === 'recurrence' && (
-          <ul>
-            {solver.recurrences.map((r) => (
-              <li key={r.tex}>{r.label && <strong>{r.label}</strong>}<Tex>{r.tex}</Tex></li>
-            ))}
-          </ul>
-        )}
-        <p>{solver.note}</p>
-        <Action to={`/recurrence-relations?algorithm=${entry.id}`}>
-          {solver.kind === 'recurrence' ? 'Solve this recurrence' : 'See the cost derivation'}
-        </Action>
-      </section>
+      {link && <WhereFrom id={entry.id} link={link} />}
     </article>
   )
 }

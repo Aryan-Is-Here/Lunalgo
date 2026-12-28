@@ -49,9 +49,10 @@ Copy the shape of `src/algorithms/sorting/merge-sort/`:
 2. `input.ts`: fields, limits, example, random.
 3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`.
 4. `View.tsx`: draws one frame inside `ZoomPane`. Pass the cells in play as `target` so the pane can follow them.
-5. `index.ts`: page text, costs, solver link, legend.
-6. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
-7. Tests: add it to `tests/algorithms.test.ts`, write its own result checks, and add a program in `tests/harness/` for the samples.
+5. `index.ts`: page text, costs, legend.
+6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count in `src/solver/costs.ts` and link it. A test fails while a finished algorithm has no link.
+7. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
+8. Tests: add it to `tests/algorithms.test.ts`, write its own result checks, and add a program in `tests/harness/` for the samples.
 
 ## The 31 algorithms
 

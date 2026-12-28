@@ -33,11 +33,6 @@ export const algorithm: Algorithm<number[], MergeSortState> = {
     { label: 'Worst', tex: '\\Theta(n \\log n)', why: 'The order of the input never changes the number of levels.' },
     { label: 'Space', tex: '\\Theta(n)', why: 'The left and right copies, plus log n waiting calls.' },
   ],
-  solver: {
-    kind: 'recurrence',
-    recurrences: [{ tex: 'T(n) = 2\\,T\\!\\left(\\tfrac{n}{2}\\right) + n' }],
-    note: 'Two calls on half the list, plus n steps to merge. Solve it to see where n log n comes from.',
-  },
   input,
   run: mergeSortFrames,
   code: { cpp, java, c },

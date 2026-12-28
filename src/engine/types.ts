@@ -33,11 +33,6 @@ export type InputSpec<Input> = {
 
 export type ViewProps<State> = { frame: Frame<State>; frames: Frame<State>[] }
 
-/** What the solver button opens: a recurrence, or a stepped loop count. */
-export type SolverLink =
-  | { kind: 'recurrence'; recurrences: { label?: string; tex: string }[]; note: string }
-  | { kind: 'cost'; note: string }
-
 export type Algorithm<Input, State> = {
   /** The bracketed half of the headline. */
   aside: string
@@ -46,7 +41,6 @@ export type Algorithm<Input, State> = {
   advantages: string[]
   disadvantages: string[]
   costs: { label: string; tex: string; why: string }[]
-  solver: SolverLink
   input: InputSpec<Input>
   run: (input: Input) => Frame<State>[]
   code: Record<Language, string>
