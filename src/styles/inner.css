@@ -107,6 +107,20 @@
 .bar-active > rect { fill: var(--red); }
 .bar-done > rect { fill: var(--wine); }
 .bar circle { fill: var(--white); stroke: var(--wine); stroke-width: 1.5; }
+.small-cell .cell-value { font-size: 15px; }
+.corner { fill: currentColor; font: 700 9px/1 var(--mono); }
+.cell-active .corner { fill: var(--white); }
+.matrix-title { fill: var(--wine); font: 700 14px/1 var(--body); }
+.slot { text-anchor: middle; }
+.slot-on .matrix-title { fill: var(--red); font-weight: 900; }
+.slot-formula { fill: var(--wine); font: 500 11.5px/1 var(--mono); }
+.matrix-sign { fill: var(--wine); font: 700 22px/1 var(--body); text-anchor: middle; }
+.plot path { stroke: var(--blush); stroke-width: 1; }
+.point-name { fill: var(--wine); font: 700 14px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 4; paint-order: stroke; }
+.hull-triangle { fill: var(--blush); opacity: 0.6; }
+.hull-edge { stroke: var(--wine); stroke-width: 4; stroke-linecap: round; }
+.hull-line { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.hull-reach { stroke: var(--red); stroke-width: 2; }
 .pointer { transition: transform var(--fast) var(--snap); fill: var(--red); }
 .pointer text { fill: var(--wine); font: 800 15px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 5; paint-order: stroke; }
 .edge { fill: none; stroke: var(--wine); stroke-width: 1.5; }

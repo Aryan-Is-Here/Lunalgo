@@ -31,9 +31,9 @@ export const sections: Section[] = [
     id: 'divide-and-conquer', name: 'Divide and conquer', aside: '(split, solve, combine)',
     idea: 'Split the problem into smaller copies of itself, solve those, then combine the answers.',
     entries: [
-      { id: 'convex-hull', name: 'Convex hull', job: 'Stretch a rubber band around a set of points, with QuickHull.', time: 'O(n^2)' },
-      { id: 'binary-search', name: 'Binary search', job: 'Halve a sorted list until one item is left.', time: 'O(log n)' },
-      { id: 'strassen', name: 'Strassen', job: 'Multiply matrices with 7 products instead of 8.', time: 'O(n^2.81)' },
+      { id: 'convex-hull', name: 'Convex hull', job: 'Stretch a rubber band around a set of points, with QuickHull.', time: 'O(n^2)', load: () => import('./divide-and-conquer/convex-hull') },
+      { id: 'binary-search', name: 'Binary search', job: 'Halve a sorted list until one item is left.', time: 'O(log n)', load: () => import('./divide-and-conquer/binary-search') },
+      { id: 'strassen', name: 'Strassen', job: 'Multiply matrices with 7 products instead of 8.', time: 'O(n^2.81)', load: () => import('./divide-and-conquer/strassen') },
     ],
   },
   {

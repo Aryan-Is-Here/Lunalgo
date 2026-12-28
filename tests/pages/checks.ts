@@ -81,8 +81,11 @@ function check(algorithm: AnyAlgorithm) {
 
   test('draws every step', () => {
     const marks = new Set<string>()
-    for (const value of inputs.slice(0, 25)) {
+    let drawn = 0
+    for (const value of inputs) {
+      if (drawn > 1200) break
       const frames = run(value)
+      drawn += frames.length
       for (const frame of frames) {
         const html = renderToStaticMarkup(createElement(View, { frame, frames }))
         expect(html).not.toMatch(/NaN|undefined|Infinity|\bnull\b/)

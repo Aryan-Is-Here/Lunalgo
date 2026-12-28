@@ -4,7 +4,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 3 is done. **Next: Phase 4, Divide and Conquer** (read `docs/algorithms.md`).
+- **Current phase:** 4 is done, so 9 of 31 algorithms are live. **Next: Phase 5, Greedy** (read `docs/algorithms.md`).
 - **Last updated:** 2026-12-28
 
 ## Goal
@@ -42,7 +42,7 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] **1. Foundation:** inner-page theme, routes, step engine, player controls, code panel, zoom pane, algorithm page template, GitHub Pages setup. Prove it with merge sort end to end
 - [x] **2. Recurrence solver:** all forms, three methods, cost derivations
 - [x] **3. Sorting:** quick (first and last pivot), heap (all six functions), counting, radix, bucket
-- [ ] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
+- [x] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
 - [ ] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
 - [ ] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman
 - [ ] **7. Backtracking:** N-Queens, Sudoku, subset sum, graph coloring, Hamiltonian cycle, all with a state space tree
@@ -53,10 +53,11 @@ Publishing can start any time after Phase 1, with later sections marked as comin
 
 ### Ready to reuse
 
-- **Merge sort** is the pattern for the other 30. "Adding an algorithm" in `docs/algorithms.md` has the steps.
+- **Merge sort** is the simplest pattern to copy. **Quick sort** shows options that change the code, **heap sort** shows options that change the operation. "Adding an algorithm" in `docs/algorithms.md` has the steps.
 - **Player** (`usePlayer`, `Controls`), **`ZoomPane`** with `layoutTree`, and **`Tex`** serve both the visualizers and the solver.
+- **Drawing parts:** array cells, call bars and round tree nodes are in `src/views/`. Phase 5 still needs a shared graph view (Kruskal, Prim, Dijkstra, Bellman-Ford) that phases 6 and 7 use too, and an intervals view.
 - **Solver links:** `src/solver/links.ts` already holds the recurrence of every algorithm that has one. Those pages only need building.
-- **Cost derivations:** the view works, proven with counting sort (`?algorithm=counting-sort`). The other loop counts are written in `src/solver/costs.ts` together with each algorithm, so they match its code.
+- **Cost derivations:** done for sorting, including `build_heap`. The other loop counts are written in `src/solver/costs.ts` together with each algorithm, so they match its code.
 
 ## Project map
 
@@ -72,11 +73,11 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/solver/` | Solver logic without UI: parser, classifier, one module per method, numeric checks, algorithm links, loop counts |
 | `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
 | `src/engine/` | Types, frame recorder, number input, code tags, `usePlayer` |
-| `src/views/` | `ZoomPane`, `CellRow` (array cells), `layout.ts` (tree layout) |
+| `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `layout.ts` (tree layout) |
 | `src/visualizer/` | Input bar, stage, controls, code panel |
 | `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
 | `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
-| `tests/` | `algorithms.test.ts` holds checks every algorithm must pass, `compile.ts` runs the code samples, `recurrences.ts` lists textbook recurrences with their answers |
+| `tests/` | `pages/` holds checks every algorithm must pass and draws every step, `samples/` compiles and runs the code shown, `<section>.test.ts` checks results against an independent method, `recurrences.ts` lists textbook recurrences with their answers |
 | `src/styles/global.css` | Palette, role variables, shared components |
 | `src/styles/home.css` | Home page, plus `.lede` and `.next-up` |
 | `src/styles/inner.css`, `solver.css` | Inner pages and the visualizer, the solver |
@@ -99,8 +100,9 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 ## Working notes
 
 - Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/Lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
-- `npm run build` type-checks, builds, then writes the route pages. `npm test` takes a few seconds, including compiling the samples.
+- `npm run build` type-checks, builds, then writes the route pages. `npm test` takes under a minute, including compiling the samples.
 - `g++`, `gcc` and JDK 17 are installed, so tests compile and run the C++, C and Java samples. A missing compiler skips them locally and fails on GitHub.
+- Editing files while a page is open reloads it and can leave it scrolled to the wrong place. Reload before judging scroll positions.
 - The browser pane can pause CSS transitions between tool calls. Wait, then take a screenshot, before trusting a computed color.
 
 ## Waiting on the user

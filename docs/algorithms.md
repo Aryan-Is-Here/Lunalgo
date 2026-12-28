@@ -33,7 +33,14 @@ Rules:
 | Points | QuickHull |
 | Intervals | Activity selection, job sequencing |
 
-Built so far: array cells and tree layout. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
+Built so far, all in `src/views/`:
+
+- `CellRow`: array cells with pointers, sliding values (`arrivals`, `swapped`), and `Span` brackets above them
+- `RangeBars`: calls as bars under the array they work on (quick sort, binary search)
+- `Disc`: a round tree node (heap). Reuse it for the Trees section
+- `layoutTree`: tidy tree layout (merge sort, recursion trees)
+
+Points, matrices and buckets are drawn in their own algorithm's `View.tsx`. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
 
 **State space tree:** active path, solutions and pruned branches must differ by more than color. Clicking a node shows its partial solution and can jump to its step.
 
@@ -46,15 +53,17 @@ What it does, use cases, advantages, disadvantages, time and space, visualizer, 
 Copy the shape of `src/algorithms/sorting/merge-sort/`:
 
 1. `steps.ts`: the frames, as a pure function with no UI code.
-2. `input.ts`: fields, limits, example, random.
-3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`.
+2. `input.ts`: fields, limits, example, random. A field with `options` becomes a row of buttons that run at once, as in heap sort. `shown` hides a field an option doesn't need, and `adapt` supplies an input when the typed one doesn't fit a new option.
+3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`. If options change the code, `code` can be a function of the input, as in quick sort.
 4. `View.tsx`: draws one frame inside `ZoomPane`. Pass the cells in play as `target` so the pane can follow them.
 5. `index.ts`: page text, costs, legend.
 6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count in `src/solver/costs.ts` and link it. A test fails while a finished algorithm has no link.
 7. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
-8. Tests: add it to `tests/algorithms.test.ts`, write its own result checks, and add a program in `tests/harness/` for the samples.
+8. Tests: `tests/pages/<section>.test.ts` checks every finished algorithm in the catalog by itself, so a new section only needs that two-line file. Write result checks in `tests/<section>.test.ts`, and add the code samples to `tests/samples/<section>.test.ts`.
 
 ## The 31 algorithms
+
+Sorting and Divide and Conquer are built.
 
 "Recurrence" opens the solver pre-filled. "Cost" opens a stepped loop count.
 
@@ -62,7 +71,7 @@ Copy the shape of `src/algorithms/sorting/merge-sort/`:
 |---|---|---|---|
 | Sorting | Merge sort | Recurrence `2T(n/2) + n` | Θ(n log n) |
 | | Quick sort, first and last pivot | Recurrence, worst `T(n-1) + n`, best `2T(n/2) + n` | Θ(n²) worst, Θ(n log n) average |
-| | Heap sort, six functions | Recurrence for `max_heapify`: `T(2n/3) + 1`. Cost for `build_heap` and `heap_sort` | O(log n), Θ(n), O(n log n) |
+| | Heap sort, six functions as options | Recurrence for `max_heapify`: `T(2n/3) + 1`. Cost for `build_heap` and `heap_sort` | O(log n), Θ(n), O(n log n) |
 | | Counting sort | Cost | Θ(n + k) |
 | | Radix sort | Cost | Θ(d(n + k)) |
 | | Bucket sort | Cost | Θ(n) average, Θ(n²) worst |
