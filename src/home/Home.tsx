@@ -6,6 +6,7 @@ import { Families } from './Families'
 import { Hero } from './Hero'
 import { MoonDrop } from './MoonDrop'
 import { Rules } from './Rules'
+import { Star } from './Star'
 import { Tools } from './Tools'
 
 export function Home() {
@@ -21,6 +22,7 @@ export function Home() {
       <Families />
       <Cost />
       <Tools />
+      <Star />
     </>
   )
 }

@@ -1,6 +1,6 @@
-.hero, .definition, .everyday, .rules, .families, .cost, .tools { padding-inline: var(--gutter); }
-.everyday, .rules, .families, .cost, .tools { padding-block: calc(var(--section) / 2); }
-.everyday .fit, .rules .fit, .families .fit, .cost .fit, .tools .fit { max-width: 620px; margin-inline: auto; }
+.hero, .definition, .everyday, .rules, .families, .cost, .tools, .star { padding-inline: var(--gutter); }
+.everyday, .rules, .families, .cost, .tools, .star { padding-block: calc(var(--section) / 2); }
+.everyday .fit, .rules .fit, .families .fit, .cost .fit, .tools .fit, .star .fit { max-width: 620px; margin-inline: auto; }
 
 .lede { max-width: 60ch; margin: 32px auto 0; text-align: center; text-wrap: pretty; }
 
@@ -118,7 +118,6 @@
 .growth td:nth-child(4) { width: 27%; }
 
 /* Tools */
-.tools { padding-bottom: var(--section); }
 .tools-grid { max-width: 1160px; margin: clamp(36px, 5vw, 60px) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .panel { grid-row: span 4; background: var(--blush); color: var(--wine); padding: clamp(72px, 8vw, 104px) clamp(24px, 4vw, 56px); display: grid; grid-template-rows: subgrid; row-gap: 0; justify-items: center; text-align: center; }
 .panel h3 { font-size: clamp(40px, 4.8vw, 66px); line-height: 1; text-wrap: balance; align-self: center; }
@@ -129,6 +128,10 @@
 .bars { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
 .bars i { flex: 1 1 0; max-width: 34px; background: var(--wine); border-radius: 5px; }
 .bars .on { background: var(--red); }
+
+/* Star */
+.star { padding-bottom: var(--section); text-align: center; }
+.star .action { margin-top: 32px; }
 
 /* Pages that are not built yet */
 .next-up { min-height: 100svh; padding: 140px var(--gutter) 80px; display: grid; align-content: center; justify-items: center; }

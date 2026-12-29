@@ -5,7 +5,8 @@ The main guide to the project. Read it at the start of a session, update it at t
 ## Status
 
 - **Current phase:** 9 is done, so every planned phase is built.
-- **Published:** everything up to Phase 9.
+- **Published:** everything up to Phase 9, and the README.
+- **After Phase 9:** `README.md` with screenshots in `docs/images/`, and the star section on the home page.
 - **Last updated:** 2026-12-29
 
 ## Goal
@@ -71,7 +72,7 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/site.ts` | Name and contact links used by the footer |
 | `src/App.tsx` | Routes, loaded on demand, and the inner-page theme switch |
 | `src/components/` | `Action` (button), `FitStack` (poster headline), `Tabs` (keyboard-ready tabs), `ShapeDefs` (cut-out shapes), `Tex` (math), `LoadGuard` (failed page load), `Nav`, `Footer` |
-| `src/home/` | Home page sections. `MoonDrop` moves the moon between headlines, `usePopIn` springs cards in once |
+| `src/home/` | Home page sections, ending with a request to star the repository (`Star`). `MoonDrop` moves the moon between headlines, `usePopIn` springs cards in once |
 | `src/pages/` | `Listing` (all algorithms, one section), `AlgorithmPage` (template), `SolverPage`, `NextUp` (placeholder and 404) |
 | `src/solver/` | Solver logic without UI: parser, classifier, one module per method, numeric checks, algorithm links, loop counts |
 | `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
