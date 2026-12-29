@@ -5,7 +5,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 ## Status
 
 - **Current phase:** 6 is done, so 22 of 31 algorithms are built. **Next: Phase 7, Backtracking** (read `docs/algorithms.md`).
-- **Published:** up to Phase 4. Phases 5 and 6 are committed locally and wait for the user's go-ahead to push.
+- **Published:** everything up to Phase 6.
 - **Last updated:** 2026-12-29
 
 ## Goal
