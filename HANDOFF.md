@@ -5,7 +5,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 ## Status
 
 - **Current phase:** 9 is done, so every planned phase is built.
-- **Published:** everything up to Phase 8. Phase 9 is committed, not pushed.
+- **Published:** everything up to Phase 9.
 - **Last updated:** 2026-12-29
 
 ## Goal
@@ -23,7 +23,7 @@ It must deploy at no cost.
 |---|---|
 | Home page | Finished and approved. Keep its look |
 | Inner page colors | The reverse of home: blush page, wine text, red headlines and active step, wine code panels and header |
-| Hosting | GitHub Pages from the public repository `Aryan-Is-Here/Lunalgo`. Not WordPress |
+| Hosting | GitHub Pages from the public repository `Aryan-Is-Here/lunalgo`. Not WordPress |
 | Solver input | Divide and conquer, subtract and conquer, uneven splits, Fibonacci style, square roots, plus `nT(n-1)` for backtracking |
 | Drawing | 2D with zoom and pan. No 3D |
 | No natural recurrence | Button says "See the cost derivation" and opens a stepped loop count on the solver page |
@@ -116,7 +116,7 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 
 ## Waiting on the user
 
-- The site is live at `https://aryan-is-here.github.io/Lunalgo/`. The user wants a lowercase address: they rename the repository to `lunalgo` on GitHub, then the next push or a re-run of the publishing workflow moves it. The old address stops working.
+- Nothing blocking. The site is live at `https://aryan-is-here.github.io/lunalgo/`. The repository was renamed from `Lunalgo` on 2026-12-29, so the capitalized address no longer works.
 - Every push to `main` publishes the site. Ask before pushing.
 - The phone number was removed from the site and from git history before the first push. Don't add it back. The email in `src/site.ts` is public on purpose.
 
