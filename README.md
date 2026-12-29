@@ -114,5 +114,3 @@ If Lunalgo helped you, **give the repository a star** ⭐. It helps other studen
 ## Author
 
 Built by **Aryan** · [GitHub](https://github.com/Aryan-Is-Here) · [LinkedIn](https://www.linkedin.com/in/aryan-gupta-09a41b297/)
-
-<sub>Photos from Unsplash, recolored.</sub>
