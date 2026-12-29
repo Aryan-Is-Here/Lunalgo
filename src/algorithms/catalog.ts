@@ -76,10 +76,10 @@ export const sections: Section[] = [
     id: 'trees', name: 'Trees', aside: '(and heaps)',
     idea: 'Structures that keep data ordered while it changes, so finding, adding and removing stay fast.',
     entries: [
-      { id: 'red-black-tree', name: 'Red-black tree', job: 'A search tree that recolors and rotates to stay balanced.', time: 'O(log n)' },
-      { id: 'b-tree', name: 'B-tree', job: 'Wide nodes with many keys, made for disks and databases.', time: 'O(t log n)' },
-      { id: 'fibonacci-heap', name: 'Fibonacci heap', job: 'A lazy heap that tidies up only when it has to.', time: 'O(log n)' },
-      { id: 'binomial-heap', name: 'Binomial heap', job: 'A set of trees that merges like adding binary numbers.', time: 'O(log n)' },
+      { id: 'red-black-tree', name: 'Red-black tree', job: 'A search tree that recolors and rotates to stay balanced.', time: 'O(log n)', load: () => import('./trees/red-black-tree') },
+      { id: 'b-tree', name: 'B-tree', job: 'Wide nodes with many keys, made for disks and databases.', time: 'O(t log n)', load: () => import('./trees/b-tree') },
+      { id: 'fibonacci-heap', name: 'Fibonacci heap', job: 'A lazy heap that tidies up only when it has to.', time: 'O(log n)', load: () => import('./trees/fibonacci-heap') },
+      { id: 'binomial-heap', name: 'Binomial heap', job: 'A set of trees that merges like adding binary numbers.', time: 'O(log n)', load: () => import('./trees/binomial-heap') },
     ],
   },
 ]

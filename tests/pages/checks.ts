@@ -67,12 +67,14 @@ function check(algorithm: AnyAlgorithm) {
     }
   })
 
-  test('explains every step, with the same variables throughout', () => {
+  test('explains every step, with the same variables and counters throughout', () => {
     for (const value of inputs.slice(0, 40)) {
       const frames = run(value)
       expect(frames.length).toBeLessThan(FRAME_CAP / 4)
       expect(new Set(frames.map((frame) => Object.keys(frame.vars).join())).size).toBe(1)
-      for (const { message } of frames) {
+      expect(new Set(frames.map((frame) => Object.keys(frame.counts).join())).size).toBe(1)
+      for (const { message, counts } of frames) {
+        for (const count of Object.values(counts)) expect(count).toBeGreaterThanOrEqual(0)
         expect(message).toMatch(/^\S.*[.]$/)
         expect(message).not.toMatch(/undefined|null|NaN|\$\{/)
       }

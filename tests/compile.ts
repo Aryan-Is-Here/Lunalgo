@@ -24,6 +24,8 @@ const programs: Record<Language, (file: string, body: string) => string> = {
 #include "${file}"
 #include <iostream>
 #include <sstream>
+#include <vector>
+using namespace std;
 int main() {
     string line;
     while (getline(cin, line)) {

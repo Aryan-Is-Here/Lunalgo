@@ -28,7 +28,7 @@ type Part = { name: string; low: number; high: number }
 /** Reads pairs such as 60/10, whatever separates the numbers. No negative numbers, since a dash may separate too. */
 export function parsePairs(text: string, [first, second]: [Part, Part], { max, example, thing }: { max: number; example: string; thing: string }): Parsed<[number, number][]> {
   const fail = (error: string): Parsed<[number, number][]> => ({ ok: false, error })
-  const parts = text.split(/[\s,;:/()[\]–-]+/).filter(Boolean)
+  const parts = text.split(/[\s,;:>→/()[\]–-]+/).filter(Boolean)
 
   const bad = parts.find((part) => !/^\d+$/.test(part))
   if (bad !== undefined) return fail(`“${bad}” isn’t a whole number. Write each ${thing} as ${first.name} and ${second.name}, like ${example}.`)

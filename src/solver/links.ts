@@ -1,6 +1,7 @@
 import { bucketSort, buildHeap, countingSort, heapSort, radixSort, type Cost } from './costs'
 import { floydWarshall, heldKarp, knapsack, lcs, matrixChain } from './dynamic-costs'
 import { activitySelection, bellmanFord, dijkstra, fractionalKnapsack, huffman, jobSequencing, kruskal, prim } from './greedy-costs'
+import { binomialMerge, bTree, fibonacciDecrease, fibonacciExtract, redBlackTree } from './tree-costs'
 
 /** What an algorithm's solver button opens: recurrences, loop counts, or both. */
 export type LinkItem = { label?: string } & ({ recurrence: string } | { cost: Cost })
@@ -115,6 +116,22 @@ export const links: Record<string, SolverLink> = {
   'hamiltonian-cycle': {
     note: 'An upper bound: up to n-1 places to go next, each leaving one vertex less.',
     items: [{ recurrence: '(n-1)T(n-1) + n' }],
+  },
+  'red-black-tree': {
+    note: 'Every operation follows one path, so the cost is the height of the tree. Work out how tall it can get.',
+    items: [{ cost: redBlackTree }],
+  },
+  'b-tree': {
+    note: 'Every operation follows one path, so the cost is the height of the tree times the work in one node.',
+    items: [{ cost: bTree }],
+  },
+  'fibonacci-heap': {
+    note: 'A single call can be slow, but only after many fast ones. Amortized analysis spreads the cost over all of them.',
+    items: [{ label: 'Extract min', cost: fibonacciExtract }, { label: 'Decrease key', cost: fibonacciDecrease }],
+  },
+  'binomial-heap': {
+    note: 'Everything comes down to merging, which goes through the orders like adding binary numbers.',
+    items: [{ cost: binomialMerge }],
   },
 }
 

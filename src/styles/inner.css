@@ -191,6 +191,20 @@
 .sum-bar-on { fill: var(--red); }
 .sum-rest { fill: var(--white); stroke: var(--wine); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .sum-target { stroke: var(--red); stroke-width: 3; }
+/* Trees and heaps */
+.cell-red > :is(rect, circle) { fill: var(--red); stroke: var(--wine); }
+.cell-black > :is(rect, circle) { fill: var(--black); stroke: var(--black); }
+.cell-red > .cell-value, .cell-black > .cell-value { fill: var(--white); }
+.cell-ring :is(rect, circle), .cell-ring > :is(rect, circle) { fill: var(--white); stroke: var(--red); stroke-width: 3; stroke-dasharray: 5 4; }
+.cell-gap circle { fill: var(--white); stroke: var(--red); stroke-width: 3; stroke-dasharray: 4 4; }
+.edge-short { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 5 5; }
+.role.order { font-size: 17px; }
+.root-line { stroke-width: 2; stroke-dasharray: 2 6; }
+.column-on { fill: var(--blush); opacity: 0.55; }
+.page-box { fill: var(--white); stroke: var(--wine); stroke-width: 1.5; }
+.page-near .page-box { stroke-width: 4; }
+.page-on .page-box { stroke: var(--red); stroke-width: 4; }
+.role { fill: var(--wine); font: 700 13px/1 var(--body); text-anchor: middle; stroke: var(--white); stroke-width: 5; paint-order: stroke; }
 [data-dir='forward'] .arrives { animation: arrive var(--fast) var(--snap) backwards; }
 @keyframes arrive { from { transform: translate(var(--dx), var(--dy)); } }
 
