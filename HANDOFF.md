@@ -4,8 +4,8 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 6 is done, so 22 of 31 algorithms are built. **Next: Phase 7, Backtracking** (read `docs/algorithms.md`).
-- **Published:** everything up to Phase 6.
+- **Current phase:** 8 is done, so all 31 algorithms are built. **Next: Phase 9, the launch pass.**
+- **Published:** everything up to Phase 6. Phases 7 and 8 are committed locally and wait for the user's go-ahead to push.
 - **Last updated:** 2026-12-29
 
 ## Goal
@@ -46,20 +46,22 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] **4. Divide and Conquer:** QuickHull, binary search (recursive and iterative), Strassen
 - [x] **5. Greedy:** activity selection, fractional knapsack, Huffman, job sequencing, Kruskal, Prim, Dijkstra, Bellman-Ford
 - [x] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman
-- [ ] **7. Backtracking:** N-Queens, Sudoku, subset sum, graph coloring, Hamiltonian cycle, all with a state space tree
-- [ ] **8. Trees:** red-black, B-tree, Fibonacci heap, binomial heap
+- [x] **7. Backtracking:** N-Queens, Sudoku, subset sum, graph coloring, Hamiltonian cycle, all with a state space tree
+- [x] **8. Trees:** red-black, B-tree, Fibonacci heap, binomial heap
 - [ ] **9. Launch pass:** accessibility, phones, speed, link home page cards to real pages
-
-Publishing can start any time after Phase 1, with later sections marked as coming.
 
 ### Ready to reuse
 
 - **Merge sort** is the simplest pattern to copy. **Quick sort** shows options that change the code, **heap sort** shows options that change the operation. "Adding an algorithm" in `docs/algorithms.md` has the steps.
 - **Player** (`usePlayer`, `Controls`), **`ZoomPane`** with `layoutTree`, and **`Tex`** serve both the visualizers and the solver.
 - **Drawing parts** in `src/views/`: array cells, call bars, round tree nodes, graphs (`layoutGraph` and `GraphDrawing`) and tables (`Table`). "Views" in `docs/algorithms.md` says what each does.
-- **For Phase 7:** graph coloring and Hamiltonian cycle can take their input from `src/algorithms/graph.ts` and their drawing from `GraphDrawing`; boards can use `Table`. The state space tree view is still to build, and all five need it.
-- **Solver links:** `src/solver/links.ts` already holds the recurrence of every algorithm that has one. Those pages only need building.
-- **Cost derivations:** done for sorting, Greedy and Dynamic Programming. Only the Trees section still needs them; write each one together with its algorithm, so it matches the code.
+- **State space tree:** `backtracking/search.ts` records any search and `SearchView` draws it beside a board. **`useGlide`** moves nodes to new places, for trees that change shape.
+- **Solver links:** `src/solver/links.ts` has an entry for every algorithm, with a recurrence, a cost derivation or both.
+
+### For Phase 9
+
+- The home page cards don't link to real pages yet.
+- On a phone, wide drawings such as a merge of binomial heaps start zoomed in, so row labels can be out of sight until you drag or press Fit.
 
 ## Project map
 
@@ -75,10 +77,12 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/solver/` | Solver logic without UI: parser, classifier, one module per method, numeric checks, algorithm links, loop counts |
 | `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
 | `src/engine/` | Types, frame recorder, reading typed input (`input.ts`), wording for messages (`text.ts`), code tags, `usePlayer` |
-| `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `Table`, `GraphDrawing`, `layout.ts` (trees), `graph.ts` (graphs) |
+| `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `Table`, `GraphDrawing`, `layout.ts` (trees), `graph.ts` (graphs), `useGlide` (moving nodes) |
 | `src/visualizer/` | Input bar, stage, controls, code panel |
 | `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
 | `src/algorithms/graph.ts`, `knapsack.ts` | Input that several algorithms share: typed and random graphs, items for a bag |
+| `src/algorithms/backtracking/search.ts`, `SearchView.tsx` | State space tree: recording a search, drawing it, jumping to a step |
+| `src/algorithms/trees/keys.ts`, `heaps.ts`, `HeapTrees.tsx` | Input for the two search trees and the two heaps, and the drawing the heaps share |
 | `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
 | `tests/` | `pages/` holds checks every algorithm must pass and draws every step, `samples/` compiles and runs the code shown, `<section>.test.ts` checks results against an independent method, `recurrences.ts` lists textbook recurrences with their answers |
 | `src/styles/global.css` | Palette, role variables, shared components |
@@ -103,7 +107,7 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 ## Working notes
 
 - Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/Lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
-- `npm run build` type-checks, builds, then writes the route pages. `npm test` takes under a minute, including compiling the samples.
+- `npm run build` type-checks, builds, then writes the route pages. `npm test` takes about a minute, including compiling the samples. `vite.config.ts` limits its workers so that it also passes on a busy computer.
 - `g++`, `gcc` and JDK 17 are installed, so tests compile and run the C++, C and Java samples. A missing compiler skips them locally and fails on GitHub.
 - Editing files while a page is open reloads it and can leave it scrolled to the wrong place. Reload before judging scroll positions.
 - The browser pane can pause CSS transitions between tool calls. Wait, then take a screenshot, before trusting a computed color.

@@ -37,14 +37,17 @@ Built so far, all in `src/views/`:
 
 - `CellRow`: array cells with pointers, sliding values (`arrivals`, `swapped`), and `Span` brackets above them
 - `RangeBars`: calls as bars under the array they work on (quick sort, binary search)
-- `Disc`: a round tree node (heap). Reuse it for the Trees section
+- `Disc`: a round tree node (heap)
 - `layoutTree`: tidy tree layout (merge sort, recursion trees)
 - `layoutGraph` and `GraphDrawing`: places vertices without crossings where it can, then draws edges, arrows, weights and vertex labels. The layout depends only on the graph, so vertices never move between steps
+- `useGlide`: moves nodes to their new places over 300ms, for trees that change shape (Trees section). Lines drawn between the returned spots stay attached
 - `Table`: a grid with row and column headings (DP tables, distance tables, the item table of a knapsack). `cellBox` gives the box to pass as `target`
 
 `greedy/HeapGraphView.tsx` is the whole drawing for Prim and Dijkstra. Points, intervals, matrices and buckets are drawn in their own algorithm's `View.tsx`. All sit in one SVG pane with wheel, pinch and button zoom, drag to pan, fit, and follow the active item.
 
-**State space tree:** active path, solutions and pruned branches must differ by more than color. Clicking a node shows its partial solution and can jump to its step.
+**State space tree:** `search()` in `backtracking/search.ts` records the choices of a search, and `SearchView` draws the board on the left and the tree on the right. Active path, solutions, ruled-out and given-up branches differ by more than color. Clicking a choice shows the board at that point and can jump to its step. The layout is the same in every step, so choices never move.
+
+**Trees section:** in the red-black tree every key keeps its own column. The Fibonacci heap shows its roots in the order of their ring. The binomial heap has a column for each order, laid out like a sum of binary numbers. `HeapTrees` draws the trees of both heaps.
 
 ## Algorithm page
 
@@ -59,13 +62,13 @@ Copy the shape of `src/algorithms/sorting/merge-sort/`:
 3. The three source files with `//@tag` markers, no line over 72 characters, and no `main`. If options change the code, `code` can be a function of the input, as in quick sort.
 4. `View.tsx`: draws one frame inside `ZoomPane`. Pass the cells in play as `target` so the pane can follow them.
 5. `index.ts`: page text, costs, legend.
-6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count beside the others (`costs.ts` for sorting, `greedy-costs.ts`, `dynamic-costs.ts`; start a new file for Trees) and link it. A test fails while a finished algorithm has no link.
+6. `src/solver/links.ts`: its recurrence is there already. If the table below says "Cost", write the loop count beside the others (`costs.ts` for sorting, `greedy-costs.ts`, `dynamic-costs.ts`, `tree-costs.ts`) and link it. A test fails while a finished algorithm has no link.
 7. Add `load` to its entry in `catalog.ts`. The pages, links and routes follow from that.
 8. Tests: `tests/pages/<section>.test.ts` checks every finished algorithm in the catalog by itself, so a new section only needs that two-line file. Write result checks in `tests/<section>.test.ts`, and add the code samples to `tests/samples/<section>.test.ts`.
 
 ## The 31 algorithms
 
-Sorting, Divide and Conquer, Greedy and Dynamic Programming are built.
+All of them are built.
 
 "Recurrence" opens the solver pre-filled. "Cost" opens a stepped loop count.
 
@@ -105,9 +108,9 @@ Sorting, Divide and Conquer, Greedy and Dynamic Programming are built.
 
 Check each entry against a textbook when it is built.
 
-**Graph input** is typed as `A-B 4` for an edge or `A>B 4` for a directed one. `graphInput` in `src/algorithms/graph.ts` takes the rules (directed or not, weight range, size limits, and `check` for anything else, such as being connected) and supplies parsing and messages. `startInput` adds a start vertex. `randomGraph` and `randomDirected` make examples.
+**Graph input** is typed as `A-B 4` for an edge or `A>B 4` for a directed one. `graphInput` in `src/algorithms/graph.ts` takes the rules (directed or not, weight range, size limits, and `check` for anything else, such as being connected) and supplies parsing and messages. `weighted: false` is for edges without weights. `startInput` adds a start vertex. `randomGraph` and `randomDirected` make examples.
 
-**Input limits to start from:** arrays 12 items; graphs 7 vertices; DP tables about 10 by 12; N-Queens 6; TSP 5 cities; Hamiltonian cycle 6; subset sum 6 items; Strassen 2×2 and 4×4; Sudoku 4×4 by default. A 9×9 Sudoku draws only the current path and its siblings.
+**Input limits:** arrays 12 items; graphs 7 vertices; DP tables about 10 by 12; N-Queens 7; TSP 5 cities; Hamiltonian cycle 7; subset sum 7 items; Strassen 2×2 and 4×4; Sudoku 4×4 by default, 9×9 as an option; red-black tree and both heaps 12 keys; B-tree 16. A 9×9 Sudoku has a large tree, so its pane starts zoomed in and follows the current choice.
 
 ## Tests for every algorithm
 
