@@ -47,7 +47,12 @@ export type InputSpec<Input> = {
   adapt?: (values: FieldValues) => Input
 }
 
-export type ViewProps<State> = { frame: Frame<State>; frames: Frame<State>[] }
+export type ViewProps<State> = {
+  frame: Frame<State>
+  frames: Frame<State>[]
+  /** Jumps to a step. */
+  seek?: (index: number) => void
+}
 
 export type Algorithm<Input, State> = {
   /** The bracketed half of the headline. */

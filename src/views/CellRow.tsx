@@ -6,8 +6,9 @@ export const CELL = 46
  * plain: not settled. active: part of this step. done: settled.
  * pivot: what the others are compared with.
  * stale: about to be overwritten. gone: already moved elsewhere.
+ * on: part of this step, but its fill means something else.
  */
-export type Mark = 'plain' | 'active' | 'done' | 'pivot' | 'stale' | 'gone'
+export type Mark = 'plain' | 'active' | 'done' | 'pivot' | 'stale' | 'gone' | 'on'
 export type Cell = {
   value: string | number
   mark: Mark

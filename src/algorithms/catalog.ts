@@ -65,11 +65,11 @@ export const sections: Section[] = [
     id: 'backtracking', name: 'Backtracking', aside: '(try, undo, retry)',
     idea: 'Build a solution one choice at a time. The moment a choice can’t work, undo it and try the next.',
     entries: [
-      { id: 'n-queens', name: 'N-Queens', job: 'Place n queens so that none attack each other.', time: 'O(n!)' },
-      { id: 'sudoku', name: 'Sudoku', job: 'Fill m empty cells without breaking a row, column or box.', time: 'O(9^m)' },
-      { id: 'subset-sum', name: 'Subset sum', job: 'Pick the numbers that add up to a target.', time: 'O(2^n)' },
-      { id: 'graph-coloring', name: 'Graph coloring', job: 'm colors, and no two neighbors alike.', time: 'O(m^V)' },
-      { id: 'hamiltonian-cycle', name: 'Hamiltonian cycle', job: 'Visit every point once and end where you began.', time: 'O(n!)' },
+      { id: 'n-queens', name: 'N-Queens', job: 'Place n queens so that none attack each other.', time: 'O(n!)', load: () => import('./backtracking/n-queens') },
+      { id: 'sudoku', name: 'Sudoku', job: 'Fill m empty cells without breaking a row, column or box.', time: 'O(9^m)', load: () => import('./backtracking/sudoku') },
+      { id: 'subset-sum', name: 'Subset sum', job: 'Pick the numbers that add up to a target.', time: 'O(2^n)', load: () => import('./backtracking/subset-sum') },
+      { id: 'graph-coloring', name: 'Graph coloring', job: 'm colors, and no two neighbors alike.', time: 'O(m^V)', load: () => import('./backtracking/graph-coloring') },
+      { id: 'hamiltonian-cycle', name: 'Hamiltonian cycle', job: 'Visit every point once and end where you began.', time: 'O(n!)', load: () => import('./backtracking/hamiltonian-cycle') },
     ],
   },
   {

@@ -9,6 +9,8 @@ export type Graph = { n: number; edges: Edge[] }
 
 export type GraphRules = {
   directed: boolean
+  /** Set to false for a graph without weights. */
+  weighted?: boolean
   /** The most vertices and edges, and the weights allowed. */
   vertices: number
   edges: number
@@ -23,19 +25,21 @@ export type GraphRules = {
 export const edgeName = ({ u, v }: { u: number; v: number }, directed: boolean) => `${letter(u)}${directed ? '→' : '–'}${letter(v)}`
 
 const pattern = /([a-z])\s*(?:-*>|→|[-–])?\s*([a-z])\s*[:=]?\s*\(?\s*([+-]?\d+)\s*\)?/gi
+const bare = /([a-z])\s*(?:-*>|→|[-–])?\s*([a-z])/gi
 
 export function parseGraph(text: string, rules: GraphRules): Parsed<Graph> {
-  const { directed, vertices, low, high } = rules
+  const { directed, weighted = true, vertices, low, high } = rules
   const fail = (error: string): Parsed<Graph> => ({ ok: false, error })
-  const example = directed ? 'A>B 4' : 'A-B 4'
+  const shape = weighted ? pattern : bare
+  const example = `A${directed ? '>' : '-'}B${weighted ? ' 4' : ''}`
 
-  const edges: Edge[] = [...text.matchAll(pattern)].map(([, u, v, w]) => ({
+  const edges: Edge[] = [...text.matchAll(shape)].map(([, u, v, w]) => ({
     u: u.toUpperCase().charCodeAt(0) - 65,
     v: v.toUpperCase().charCodeAt(0) - 65,
     w: Number(w) || 0,
   }))
-  const rest = text.replace(pattern, ' ').split(/[\s,;]+/).find(Boolean)
-  if (rest) return fail(`Can’t read “${rest}”. Write each edge as two letters and a weight, like ${example}.`)
+  const rest = text.replace(shape, ' ').split(/[\s,;]+/).find(Boolean)
+  if (rest) return fail(`Can’t read “${rest}”. Write each edge as two letters${weighted ? ' and a weight' : ''}, like ${example}.`)
   if (!edges.length) return fail(`Enter at least one edge, like ${example}.`)
   if (edges.length > rules.edges) return fail(`That’s ${edges.length} edges. Use up to ${rules.edges} so the drawing stays readable.`)
 
@@ -45,8 +49,8 @@ export function parseGraph(text: string, rules: GraphRules): Parsed<Graph> {
     const name = edgeName(edge, directed)
     if (Math.max(u, v) >= vertices) return fail(`Use the letters A to ${letter(vertices - 1)}. ${letter(Math.max(u, v))} is past that.`)
     if (u === v) return fail(`${name} starts and ends at the same place. An edge needs two different letters.`)
-    if (w < low) return fail(`${name} has weight ${w}. ${rules.tooLow ?? `Use ${low} to ${high}.`}`)
-    if (w > high) return fail(`${name} has weight ${w}. Use ${low} to ${high}.`)
+    if (weighted && w < low) return fail(`${name} has weight ${w}. ${rules.tooLow ?? `Use ${low} to ${high}.`}`)
+    if (weighted && w > high) return fail(`${name} has weight ${w}. Use ${low} to ${high}.`)
     const key = directed || u < v ? `${u} ${v}` : `${v} ${u}`
     if (seen.has(key)) return fail(`${name} is in the list twice.`)
     seen.add(key)
@@ -56,8 +60,8 @@ export function parseGraph(text: string, rules: GraphRules): Parsed<Graph> {
   return problem ? fail(problem) : { ok: true, value: graph }
 }
 
-export const formatGraph = ({ edges }: Graph, directed: boolean) =>
-  edges.map(({ u, v, w }) => `${letter(u)}${directed ? '>' : '-'}${letter(v)} ${w}`).join(', ')
+export const formatGraph = ({ edges }: Graph, directed: boolean, weighted = true) =>
+  edges.map(({ u, v, w }) => `${letter(u)}${directed ? '>' : '-'}${letter(v)}${weighted ? ` ${w}` : ''}`).join(', ')
 
 /** Which vertices can be reached from `start`. */
 export function reachable({ n, edges }: Graph, start: number, directed: boolean) {
@@ -120,10 +124,12 @@ const size = ({ vertices, edges }: GraphRules) => `up to ${letter(vertices - 1)}
 
 /** A box for the edges. */
 export function graphInput(rules: GraphRules, initial: Graph, random: () => Graph): InputSpec<Graph> {
+  const { directed, weighted = true } = rules
+  const sign = directed ? '>' : '-'
   return {
-    fields: [{ id: 'edges', label: 'Your edges', hint: rules.directed ? `A>B 4 goes from A to B with weight 4, ${size(rules)}` : `A-B 4 joins A and B with weight 4, ${size(rules)}` }],
+    fields: [{ id: 'edges', label: 'Your edges', hint: `A${sign}B${weighted ? ' 4' : ''} ${directed ? 'goes from A to B' : 'joins A and B'}${weighted ? ' with weight 4' : ''}, ${size(rules)}` }],
     initial,
-    format: (graph) => ({ edges: formatGraph(graph, rules.directed) }),
+    format: (graph) => ({ edges: formatGraph(graph, directed, weighted) }),
     parse: ({ edges }) => parseGraph(edges, rules),
     random,
   }

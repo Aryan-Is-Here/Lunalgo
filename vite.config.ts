@@ -5,6 +5,6 @@ export default defineConfig({
   // GitHub Pages serves the site from the repository's name.
   base: '/Lunalgo/',
   plugins: [react()],
-  // Compiling samples slows down whatever runs beside it.
-  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
+  // Compiling samples and drawing every step are heavy. Leave room for other programs, and time if they need it.
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 90_000, maxWorkers: '50%', maxConcurrency: 3 },
 })

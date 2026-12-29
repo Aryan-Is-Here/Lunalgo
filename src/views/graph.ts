@@ -4,17 +4,18 @@ import { surround, type Box } from './layout'
 export type Spot = { x: number; y: number }
 type Pair = { u: number; v: number }
 
-const RX = 205
-const RY = 138
+/** How far a ring of vertices reaches to the side, and up and down. */
+export type Ring = { rx: number; ry: number }
+const RING: Ring = { rx: 205, ry: 138 }
 /** How far two edges between the same vertices bow apart. */
 const BOW = 34
 
 /** Places around an ellipse, the first at the left. With `middle`, the last one goes in the center. */
-export function ringSpots(n: number, middle: boolean): Spot[] {
+export function ringSpots(n: number, middle: boolean, { rx, ry } = RING): Spot[] {
   const around = middle ? n - 1 : n
   const spots = Array.from({ length: around }, (_, i) => {
     const angle = Math.PI + (2 * Math.PI * i) / around
-    return { x: Math.cos(angle) * RX, y: Math.sin(angle) * RY }
+    return { x: Math.cos(angle) * rx, y: Math.sin(angle) * ry }
   })
   return middle ? [...spots, { x: 0, y: 0 }] : spots
 }
@@ -49,12 +50,12 @@ function* orders(items: number[]): Generator<number[]> {
 }
 
 /** Tries every order around the ring, with and without a vertex in the middle, and keeps the clearest one. */
-function arrange(n: number, edges: Pair[]): Spot[] {
+function arrange(n: number, edges: Pair[], ring: Ring): Spot[] {
   const links = edges.filter((e, i) => !edges.slice(0, i).some((f) => f.u === e.v && f.v === e.u))
   let best: Spot[] = []
   let least = Infinity
   for (const middle of n > 4 ? [false, true] : [false]) {
-    const places = ringSpots(n, middle)
+    const places = ringSpots(n, middle, ring)
     for (const order of orders(Array.from({ length: n - 1 }, (_, i) => i + 1))) {
       const spots: Spot[] = [places[0]]
       order.forEach((vertex, i) => { spots[vertex] = places[i + 1] })
@@ -83,8 +84,8 @@ export function pointOn({ from, bend, to }: Curve, t: number): Spot {
 
 export type GraphLayout = { spots: Spot[]; curves: Curve[]; labels: Spot[]; box: Box }
 
-function build(n: number, edges: Pair[]): GraphLayout {
-  const spots = arrange(n, edges)
+function build(n: number, edges: Pair[], ring: Ring): GraphLayout {
+  const spots = arrange(n, edges, ring)
   const curves = edges.map((edge) => {
     const [from, to] = [spots[edge.u], spots[edge.v]]
     const twin = edges.some((e) => e.u === edge.v && e.v === edge.u)
@@ -120,8 +121,8 @@ export const around = ({ x, y }: Spot): Box => ({ x: x - 34, y: y - 32, width: 6
 // Every frame of a run draws the same graph, so the last layout is worth keeping.
 let last: { key: string; layout: GraphLayout } | null = null
 
-export function layoutGraph(n: number, edges: Pair[]): GraphLayout {
-  const key = `${n} ${edges.map((e) => `${e.u}-${e.v}`).join()}`
-  if (last?.key !== key) last = { key, layout: build(n, edges) }
+export function layoutGraph(n: number, edges: Pair[], ring = RING): GraphLayout {
+  const key = `${n} ${ring.rx} ${ring.ry} ${edges.map((e) => `${e.u}-${e.v}`).join()}`
+  if (last?.key !== key) last = { key, layout: build(n, edges, ring) }
   return last.layout
 }

@@ -13,6 +13,7 @@ const PAD_BOTTOM = 58
 const NARROW = 600
 const READABLE = 0.72
 const START = 0.8
+const START_WIDE = 0.95
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 
@@ -50,13 +51,15 @@ function zoomAt(view: View, point: Point, factor: number): View {
  * buttons, or scroll (after clicking it, or with Ctrl held) to zoom. A plain
  * scroll over an untouched pane still scrolls the page.
  */
-export function ZoomPane({ content, target, label, readable = READABLE, children }: {
+export function ZoomPane({ content, target, label, readable = READABLE, readableWide = 0, children }: {
   content: Box
   /** What the current step is about. Kept in sight while following. */
   target: Box
   label: string
   /** On a phone, the smallest scale at which everything is still shown at once. */
   readable?: number
+  /** The same for larger screens. Only needed by drawings that can get very large. */
+  readableWide?: number
   children: ReactNode
 }) {
   const host = useRef<HTMLDivElement>(null)
@@ -82,8 +85,9 @@ export function ZoomPane({ content, target, label, readable = READABLE, children
       if (first && next.w) {
         first = false
         const fit = fitView(content, next)
-        if (next.w < NARROW && fit.k < readable) {
-          const k = START
+        const narrow = next.w < NARROW
+        if (fit.k < (narrow ? readable : readableWide)) {
+          const k = narrow ? START : START_WIDE
           const centered = {
             k,
             x: next.w / 2 - (target.x + target.width / 2) * k,

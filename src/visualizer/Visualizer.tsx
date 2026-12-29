@@ -34,11 +34,11 @@ function Stage({ algorithm, input, language, onLanguage }: {
     <div className="player" ref={area}>
       <p className="message" aria-live={player.playing ? 'off' : 'polite'}>{frame.message}</p>
       <div className="stage" data-dir={player.forward ? 'forward' : 'back'}>
-        <View frame={frame} frames={frames} />
+        <View frame={frame} frames={frames} seek={player.seek} />
         <ul className="legend">
           {legend.map((item) => (
             <li key={item.mark}>
-              <svg viewBox="0 0 16 16" className={`cell cell-${item.mark}`} aria-hidden="true"><rect x={1.5} y={1.5} width={13} height={13} rx={3} /></svg>
+              <svg viewBox="0 0 16 16" className={`cell cell-${item.mark}`} aria-hidden="true"><rect x={1.5} y={1.5} width={13} height={13} rx={3} />{item.mark === 'cut' && <path d="M5 5l6 6M11 5l-6 6" />}</svg>
               {item.label}
             </li>
           ))}
