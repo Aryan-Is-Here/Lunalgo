@@ -5,7 +5,7 @@ The main guide to the project. Read it at the start of a session, update it at t
 ## Status
 
 - **Current phase:** 8 is done, so all 31 algorithms are built. **Next: Phase 9, the launch pass.**
-- **Published:** everything up to Phase 6. Phases 7 and 8 are committed locally and wait for the user's go-ahead to push.
+- **Published:** everything up to Phase 8.
 - **Last updated:** 2026-12-29
 
 ## Goal
