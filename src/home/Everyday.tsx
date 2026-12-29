@@ -1,6 +1,6 @@
 import { FitStack } from '../components/FitStack'
 import { usePopIn } from './usePopIn'
-import { asset } from '../lib/asset'
+import { photo } from '../lib/asset'
 
 const examples = [
   {
@@ -36,7 +36,7 @@ export function Everyday() {
       <ul ref={ref} className="everyday-grid">
         {examples.map((e) => (
           <li key={e.name} className="pop">
-            <div className={`cut cut-${e.cut}`}><img src={asset(`img/${e.img}.webp`)} alt={e.alt} loading="lazy" /></div>
+            <div className={`cut cut-${e.cut}`}><img {...photo(e.img, '(max-width: 520px) 92vw, (max-width: 1100px) 45vw, 472px')} alt={e.alt} loading="lazy" /></div>
             <p className="act">{e.act}</p>
             <h3>{e.name}</h3>
             <p>{e.how}</p>

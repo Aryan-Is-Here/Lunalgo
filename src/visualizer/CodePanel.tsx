@@ -15,11 +15,11 @@ export function CodePanel({ code, frame, language, onLanguage }: {
     () => readCode(code[language]).map((line) => ({ ...line, tokens: tokenize(line.text) })),
     [code, language],
   )
-  const list = useRef<HTMLOListElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
 
   // Scroll the panel, never the page, and only when the line is near an edge.
   useLayoutEffect(() => {
-    const box = list.current!
+    const box = panel.current!
     const running = box.querySelectorAll<HTMLElement>('.on')
     if (!running.length) return
     const top = running[0].offsetTop
@@ -33,13 +33,15 @@ export function CodePanel({ code, frame, language, onLanguage }: {
   return (
     <section className="code-panel" aria-label="Code">
       <Tabs className="code-tabs" label="Language" panel="code" items={tabs} value={language} onChange={(id) => onLanguage(id as Language)} />
-      <ol ref={list} className="code-lines" role="tabpanel" id="code" aria-labelledby={`code-${language}`} tabIndex={0}>
-        {lines.map((line, i) => (
-          <li key={i} className={line.tag === frame.tag ? 'on' : undefined} aria-current={line.tag === frame.tag || undefined}>
-            <code>{line.tokens.map((token, j) => (token.kind === 'plain' ? token.text : <span key={j} className={token.kind}>{token.text}</span>))}</code>
-          </li>
-        ))}
-      </ol>
+      <div ref={panel} className="code-lines" role="tabpanel" id="code" aria-labelledby={`code-${language}`} tabIndex={0}>
+        <ol>
+          {lines.map((line, i) => (
+            <li key={i} className={line.tag === frame.tag ? 'on' : undefined} aria-current={line.tag === frame.tag || undefined}>
+              <code>{line.tokens.map((token, j) => (token.kind === 'plain' ? token.text : <span key={j} className={token.kind}>{token.text}</span>))}</code>
+            </li>
+          ))}
+        </ol>
+      </div>
       <dl className="vars">
         {Object.entries(frame.vars).map(([name, value]) => (
           <div key={name} data-empty={value === null || undefined}><dt>{name}</dt><dd>{value ?? '–'}</dd></div>

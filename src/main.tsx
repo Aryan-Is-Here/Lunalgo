@@ -9,10 +9,11 @@ import './styles/inner.css'
 import { App } from './App'
 
 // Headlines are fitted to their column, so give the fonts a moment to arrive
-// before the first paint instead of fitting twice.
+// before the first paint instead of fitting twice. Ask for a letter: the
+// default is a space, which the files for other alphabets also contain.
 const fonts = Promise.all([
-  document.fonts.load('900 40px "Archivo Variable"'),
-  document.fonts.load('400 40px "Anton"'),
+  document.fonts.load('900 40px "Archivo Variable"', 'A'),
+  document.fonts.load('400 40px "Anton"', 'A'),
 ])
 const timeout = new Promise((resolve) => setTimeout(resolve, 1200))
 

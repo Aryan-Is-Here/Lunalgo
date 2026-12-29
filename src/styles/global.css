@@ -71,6 +71,8 @@ sup { font-size: 0.62em; line-height: 0; }
 
 :focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 6px; }
 
+:is(main, section, div)[tabindex='-1']:focus { outline: none; }
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 18px; background: var(--white); color: var(--wine); border-radius: var(--radius); }
 .skip:focus { top: 16px; }
@@ -132,7 +134,7 @@ sup { font-size: 0.62em; line-height: 0; }
   background: var(--bar); color: var(--white); --focus: var(--white); transition: background-color var(--fast) var(--snap);
   font: 400 18px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em;
 }
-.nav-home { justify-self: start; }
+.nav-home { justify-self: start; display: flex; align-items: center; height: 44px; }
 .wordmark { font: 400 31px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.01em; }
 .wordmark > span { display: inline-flex; align-items: center; }
 .wordmark img { width: 0.84em; height: 0.84em; margin-left: 0.03em; }
@@ -157,13 +159,18 @@ sup { font-size: 0.62em; line-height: 0; }
   .nav-tools { gap: 5px; }
   .nav-tools a { padding: 0 11px; }
 }
+@media (max-width: 350px) {
+  .nav { font-size: 14px; }
+  .nav-tools a { padding: 0 8px; }
+}
 
 /* Footer */
 .footer { background: var(--wine); color: var(--white); --focus: var(--white); padding: clamp(56px, 7vw, 96px) var(--gutter) 28px; }
 .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px clamp(40px, 8vw, 120px); }
 .footer .wordmark { font-size: clamp(56px, 7vw, 92px); color: var(--red); }
 .footer-about p { margin: 20px 0 28px; max-width: 34ch; color: var(--blush); }
-.footer-about nav { display: grid; justify-items: start; gap: 12px; font: 400 20px/1.1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; }
+.footer-about nav a { padding: 8px 0; }
+.footer-about nav { display: grid; justify-items: start; font: 400 20px/1.1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; }
 .footer address { font-style: normal; }
 .footer h2 { font: 400 20px/1 var(--tall); text-transform: uppercase; letter-spacing: 0.02em; color: var(--blush); margin-bottom: 20px; }
 .footer li { border-top: 1px solid var(--burgundy); }

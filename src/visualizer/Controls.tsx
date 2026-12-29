@@ -31,11 +31,12 @@ export function Controls({ player, area }: { player: Player; area: RefObject<HTM
 
   return (
     <div className="controls" role="group" aria-label="Playback">
+      {/* Not `disabled`: that would drop the keyboard focus on reaching either end. */}
       <div className="controls-buttons">
-        <button type="button" className="ctl" onClick={() => player.seek(0)} disabled={index === 0}>Restart</button>
-        <button type="button" className="ctl" onClick={player.back} disabled={index === 0}>Back</button>
+        <button type="button" className="ctl" onClick={() => player.seek(0)} aria-disabled={index === 0}>Restart</button>
+        <button type="button" className="ctl" onClick={player.back} aria-disabled={index === 0}>Back</button>
         <button type="button" className="ctl ctl-play" onClick={player.toggle}>{playing ? 'Pause' : atEnd ? 'Replay' : 'Play'}</button>
-        <button type="button" className="ctl" onClick={player.next} disabled={atEnd}>Next</button>
+        <button type="button" className="ctl" onClick={player.next} aria-disabled={atEnd}>Next</button>
       </div>
       <label className="speed">
         Speed

@@ -1,14 +1,26 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import type { Box } from './layout'
 
 type View = { x: number; y: number; k: number }
 type Point = { x: number; y: number }
+/** The pane, and the space to keep free along its bottom. */
+type Size = { w: number; h: number; end: number }
+/** Which part of a target too large for the pane to show. Row names sit at the start, a tree's root in the middle. */
+type Wide = 'start' | 'middle'
 
 const MIN = 0.25
 const MAX = 4
 const PAD = 24
-/** Clears the zoom buttons and legend. */
+/** Clears the zoom buttons, which lie over the drawing unless the screen is this narrow. */
 const PAD_BOTTOM = 58
+const BUTTONS_BELOW = '(max-width: 620px)'
+
+/** Space to keep free along the bottom. The legend is there too, sometimes on two lines. */
+function bottom(pane: HTMLElement) {
+  if (window.matchMedia(BUTTONS_BELOW).matches) return PAD
+  const legend = pane.closest('.stage')?.querySelector<HTMLElement>('.legend')
+  return Math.max(PAD_BOTTOM, legend ? legend.offsetHeight + 18 : 0)
+}
 /** On a phone, fitting everything makes numbers unreadable, so start zoomed in and follow the action. */
 const NARROW = 600
 const READABLE = 0.72
@@ -17,27 +29,44 @@ const START_WIDE = 0.95
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 
-function fitView(content: Box, size: { w: number; h: number }): View {
-  const k = clamp(Math.min((size.w - PAD * 2) / content.width, (size.h - PAD - PAD_BOTTOM) / content.height), MIN, 1.5)
+function fitView(content: Box, size: Size): View {
+  const k = clamp(Math.min((size.w - PAD * 2) / content.width, (size.h - PAD - size.end) / content.height), MIN, 1.5)
   return {
     k,
     x: size.w / 2 - (content.x + content.width / 2) * k,
-    y: (size.h + PAD - PAD_BOTTOM) / 2 - (content.y + content.height / 2) * k,
+    y: (size.h + PAD - size.end) / 2 - (content.y + content.height / 2) * k,
+  }
+}
+
+/** Leaves no empty space beside a drawing that is larger than the pane, and centers a smaller one. */
+function settle(view: View, content: Box, size: Size): View {
+  const rest = (start: number, length: number, offset: number, room: number, padEnd: number) => {
+    const most = PAD - start * view.k
+    const least = room - padEnd - (start + length) * view.k
+    return least > most ? (least + most) / 2 : clamp(offset, least, most)
+  }
+  return {
+    k: view.k,
+    x: rest(content.x, content.width, view.x, size.w, PAD),
+    y: rest(content.y, content.height, view.y, size.h, size.end),
   }
 }
 
 /** Moves only as far as needed to bring `target` inside the pane. */
-function reveal(view: View, target: Box, size: { w: number; h: number }): View {
+function reveal(view: View, target: Box, size: Size, wide: Wide): View {
   const shift = (start: number, length: number, offset: number, room: number, padEnd: number) => {
     const from = start * view.k + offset
     const to = from + length * view.k
-    if (to - from > room - PAD - padEnd) return (room + PAD - padEnd - to - from) / 2
+    if (to - from > room - PAD - padEnd) {
+      if (wide === 'middle') return (room + PAD - padEnd - to - from) / 2
+      return from >= PAD && from < room / 2 ? 0 : PAD - from
+    }
     if (from < PAD) return PAD - from
     if (to > room - padEnd) return room - padEnd - to
     return 0
   }
   const dx = shift(target.x, target.width, view.x, size.w, PAD)
-  const dy = shift(target.y, target.height, view.y, size.h, PAD_BOTTOM)
+  const dy = shift(target.y, target.height, view.y, size.h, size.end)
   return dx || dy ? { ...view, x: view.x + dx, y: view.y + dy } : view
 }
 
@@ -49,9 +78,10 @@ function zoomAt(view: View, point: Point, factor: number): View {
 /**
  * The drawing surface every visualizer sits in. Drag to pan; pinch, use the
  * buttons, or scroll (after clicking it, or with Ctrl held) to zoom. A plain
- * scroll over an untouched pane still scrolls the page.
+ * scroll over an untouched pane still scrolls the page. With the keyboard,
+ * Shift and an arrow key pan.
  */
-export function ZoomPane({ content, target, label, readable = READABLE, readableWide = 0, children }: {
+export function ZoomPane({ content, target, label, readable = READABLE, readableWide = 0, wide = 'start', children }: {
   content: Box
   /** What the current step is about. Kept in sight while following. */
   target: Box
@@ -60,10 +90,11 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
   readable?: number
   /** The same for larger screens. Only needed by drawings that can get very large. */
   readableWide?: number
+  wide?: Wide
   children: ReactNode
 }) {
   const host = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ w: 0, h: 0 })
+  const [size, setSize] = useState<Size>({ w: 0, h: 0, end: PAD })
   // `null` shows everything and refits when the pane or its content changes.
   const [manual, setManual] = useState<View | null>(null)
   const [follow, setFollow] = useState(true)
@@ -80,7 +111,7 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
     const el = host.current!
     let first = true
     const measure = () => {
-      const next = { w: el.clientWidth, h: el.clientHeight }
+      const next = { w: el.clientWidth, h: el.clientHeight, end: bottom(el) }
       setSize(next)
       if (first && next.w) {
         first = false
@@ -93,7 +124,7 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
             x: next.w / 2 - (target.x + target.width / 2) * k,
             y: PAD - target.y * k,
           }
-          setManual(reveal(centered, target, next))
+          setManual(reveal(settle(centered, content, next), target, next, wide))
         }
       }
     }
@@ -105,7 +136,7 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
   }, [])
 
   useEffect(() => {
-    if (follow && size.w) setManual((now) => now && reveal(now, target, size))
+    if (follow && size.w) setManual((now) => now && reveal(now, target, size, wide))
   }, [follow, target.x, target.y, target.width, target.height, size])
 
   useEffect(() => {
@@ -131,6 +162,15 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
       : { x: size.w / 2, y: size.h / 2 }
     setManual(zoomAt(latest.current, point, factor))
   }, [size, follow, target])
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const way = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key]
+    if (!way || !event.shiftKey) return
+    event.preventDefault()
+    setFollow(false)
+    const { x, y, k } = latest.current
+    setManual({ k, x: x + way[0] * 60, y: y + way[1] * 60 })
+  }
 
   const local = (event: PointerEvent): Point => {
     const box = host.current!.getBoundingClientRect()
@@ -188,9 +228,10 @@ export function ZoomPane({ content, target, label, readable = READABLE, readable
         className="pane-surface"
         tabIndex={0}
         role="group"
-        aria-label={`${label}. Drag to move around.`}
+        aria-label={`${label}. Drag, or press Shift and an arrow key, to move around.`}
         data-dragging={dragging || undefined}
         data-zoomed={manual ? true : undefined}
+        onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}

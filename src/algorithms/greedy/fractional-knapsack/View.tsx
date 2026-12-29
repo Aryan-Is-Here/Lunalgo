@@ -44,8 +44,8 @@ export function FractionalView({ frame }: ViewProps<FractionalState>) {
           <g key={item.name}>
             <g className={`cell small-cell cell-${share === 1 ? 'gone' : mark(i)}`}>
               <rect x={x} y={y} width={width} height={height} rx={3} />
-              {share > 0 && share < 1 && <path className="cut" d={`M${x + width * share} ${y - 6}V${SHELF + 4}`} />}
-              {fits !== null && i === looking && fits < item.weight && <path className="cut" d={`M${x + fits * kilo} ${y - 6}V${SHELF + 4}`} />}
+              {share > 0 && share < 1 && <path className="knife" d={`M${x + width * share} ${y - 6}V${SHELF + 4}`} />}
+              {fits !== null && i === looking && fits < item.weight && <path className="knife" d={`M${x + fits * kilo} ${y - 6}V${SHELF + 4}`} />}
             </g>
             <text className="point-name" x={x + width / 2} y={SHELF + 18}>{item.name}</text>
           </g>

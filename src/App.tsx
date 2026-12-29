@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { LoadGuard } from './components/LoadGuard'
@@ -14,12 +14,18 @@ const AlgorithmPage = lazy(() => import('./pages/AlgorithmPage').then((m) => ({ 
 
 function ScrollOnNavigate() {
   const { pathname, hash, key, state } = useLocation()
+  const first = useRef(key)
   useEffect(() => {
     // Set by pages that keep their input in the address without leaving.
     if (state?.stay) return
     const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
+    // Keyboards and screen readers carry on from the new place, not from the link that led there.
+    if (key === first.current) return
+    const place = target ?? document.getElementById('main')!
+    if (!place.hasAttribute('tabindex')) place.tabIndex = -1
+    place.focus({ preventScroll: true })
     // `key` changes on every click, so the same link works twice.
   }, [pathname, hash, key])
   return null
@@ -41,7 +47,7 @@ export function App() {
       <ShapeDefs />
       <ScrollOnNavigate />
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <LoadGuard key={pathname}>
           <Suspense fallback={<div className="loading" role="status"><span className="sr">Loading</span></div>}>
             <Routes>

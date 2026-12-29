@@ -4,8 +4,8 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 ## Status
 
-- **Current phase:** 8 is done, so all 31 algorithms are built. **Next: Phase 9, the launch pass.**
-- **Published:** everything up to Phase 8.
+- **Current phase:** 9 is done, so every planned phase is built.
+- **Published:** everything up to Phase 8. Phase 9 is committed, not pushed.
 - **Last updated:** 2026-12-29
 
 ## Goal
@@ -48,7 +48,7 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - [x] **6. Dynamic Programming:** 0/1 knapsack, LCS, matrix chain, Floyd-Warshall, travelling salesman
 - [x] **7. Backtracking:** N-Queens, Sudoku, subset sum, graph coloring, Hamiltonian cycle, all with a state space tree
 - [x] **8. Trees:** red-black, B-tree, Fibonacci heap, binomial heap
-- [ ] **9. Launch pass:** accessibility, phones, speed, link home page cards to real pages
+- [x] **9. Launch pass:** accessibility, phones, speed, home page algorithm cards link to their pages
 
 ### Ready to reuse
 
@@ -58,10 +58,9 @@ Every phase ends with tests, a browser check, an update to this file and a local
 - **State space tree:** `backtracking/search.ts` records any search and `SearchView` draws it beside a board. **`useGlide`** moves nodes to new places, for trees that change shape.
 - **Solver links:** `src/solver/links.ts` has an entry for every algorithm, with a recurrence, a cost derivation or both.
 
-### For Phase 9
+### Checking accessibility and phone layout
 
-- The home page cards don't link to real pages yet.
-- On a phone, wide drawings such as a merge of binomial heaps start zoomed in, so row labels can be out of sight until you drag or press Fit.
+Phase 9 ran `axe-core` over all 41 pages (including home and 404) at phone and desktop widths, with no problems left. It isn't a dependency: `npm install --no-save axe-core`, load `node_modules/axe-core/axe.min.js` in a page or an iframe and call `axe.run()`. Colors still changing during the page's first 300ms give false contrast warnings.
 
 ## Project map
 
@@ -88,8 +87,8 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/styles/global.css` | Palette, role variables, shared components |
 | `src/styles/home.css` | Home page, plus `.lede` and `.next-up` |
 | `src/styles/inner.css`, `solver.css` | Inner pages and the visualizer, the solver |
-| `scripts/duotone.mjs` | Recolors photos from `assets-src/originals/` into `public/img/`. Run with `npm run images` |
-| `scripts/pages.mjs` | After a build, writes `index.html` for every route and `404.html` |
+| `scripts/duotone.mjs` | Recolors photos from `assets-src/originals/` into `public/img/`, each in two sizes. Run with `npm run images` |
+| `scripts/pages.mjs` | After a build, writes `index.html` for every route and `404.html`, with the inner-page theme and links to the files that page needs |
 | `.github/workflows/deploy.yml` | Tests, builds and publishes on each push to `main` |
 
 ## Conventions
@@ -101,12 +100,15 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 - **Fonts:** Anton for tall headlines and labels, Archivo (width 125, weight 900) for wide ones, Archivo for text. Archivo has no Greek letters, so Θ and other math go through KaTeX.
 - **Headlines** pair a claim with an aside in brackets, one wide line and one tall line, through `FitStack`.
 - **Copy:** plain, short, US spelling.
-- **Files in `public/`:** use `asset('img/x.webp')`, never `/img/x.webp`. The site lives under `/Lunalgo/`, spelled like the repository.
+- **Files in `public/`:** use `asset('img/x.webp')`, never `/img/x.webp`, and `photo('x', sizes)` for photos. The site lives under the repository's name, spelled the same way. `vite.config.ts` reads it when publishing and uses `/lunalgo/` locally.
+- **Keyboard and screen readers:** following a link moves the focus to the new page or section (`App.tsx`). Buttons that can't act use `aria-disabled`, so they keep the focus. In a drawing, Shift and an arrow key pan, and plain arrow keys step.
+- **On phones** (620px and below) the legend sits above the drawing and the zoom buttons below it. Touch targets are at least 44px high there. A drawing too wide to fit starts at its left edge, where row names are, unless it asks for `wide="middle"`.
+- **CSS class names are shared by the whole site.** `inner.css` also loads on the home page, so check that a new name isn't taken.
 - **Scroll wheel** zooms a drawing only after clicking it or with Ctrl held, so it never traps page scrolling.
 
 ## Working notes
 
-- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, opens `/Lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
+- Dev server: launch entry `lunalgo` in `E:\Projects\.claude\launch.json` (outside this repository), port 5180, page at `/lunalgo/`. Or `npm run dev`. If a page goes blank after many files change at once, restart it.
 - `npm run build` type-checks, builds, then writes the route pages. `npm test` takes about a minute, including compiling the samples. `vite.config.ts` limits its workers so that it also passes on a busy computer.
 - `g++`, `gcc` and JDK 17 are installed, so tests compile and run the C++, C and Java samples. A missing compiler skips them locally and fails on GitHub.
 - Editing files while a page is open reloads it and can leave it scrolled to the wrong place. Reload before judging scroll positions.
@@ -114,10 +116,11 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 
 ## Waiting on the user
 
-- Nothing blocking. The site is live at `https://aryan-is-here.github.io/Lunalgo/`.
+- The site is live at `https://aryan-is-here.github.io/Lunalgo/`. The user wants a lowercase address: they rename the repository to `lunalgo` on GitHub, then the next push or a re-run of the publishing workflow moves it. The old address stops working.
 - Every push to `main` publishes the site. Ask before pushing.
 - The phone number was removed from the site and from git history before the first push. Don't add it back. The email in `src/site.ts` is public on purpose.
 
 ## Known issues
 
-- Pinch zoom was tested with simulated touches only, not on a real phone.
+- Phone layout and pinch zoom were tested with simulated sizes and touches only, not on a real phone.
+- Clicking a node in a state space tree needs a mouse or touch. With the keyboard, stepping reaches the same boards.

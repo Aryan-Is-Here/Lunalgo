@@ -50,7 +50,7 @@ export function TreeView({ drawing, row }: { drawing: TreeDrawing; row: number }
   const target: Box = { x: left, y: top(row) - 10, width: right - left, height: HEIGHT + 20 }
 
   return (
-    <ZoomPane content={content} target={target} label="Recursion tree" readable={0.58}>
+    <ZoomPane content={content} target={target} label="Recursion tree" readable={0.58} wide="middle">
       <text className="tree-head" x={left - SIDE - NAMES} y={-16}>Level</text>
       <text className="tree-head" x={right + SIDE} y={-16}>Cost</text>
       {nodes.filter((n) => n.parent && n.row <= row).map((n) => {

@@ -88,7 +88,7 @@
 @media (max-width: 1000px) {
   .solve { grid-template-columns: minmax(0, 1fr); }
   .solve-side { grid-column: 1; grid-row: auto; margin-top: 18px; }
-  .solve-side:has(.solve-tree) { order: -1; height: 34svh; min-height: 240px; margin: 0 0 10px; }
+  .solve-side:has(.solve-tree) { order: -1; height: 38svh; min-height: 270px; margin: 0 0 10px; }
   .solve:has(.solve-tree) .sheet { height: clamp(200px, 30svh, 420px); }
   .sheet { height: clamp(300px, 50svh, 560px); }
   .side { height: auto; }
@@ -100,4 +100,7 @@
   .sheet li { padding: 12px; }
   .line-math { font-size: 17px; }
   .methods button { flex: 1 1 auto; padding: 0 12px; }
+}
+@media (pointer: coarse), (max-width: 620px) {
+  .chips button { min-height: 44px; }
 }

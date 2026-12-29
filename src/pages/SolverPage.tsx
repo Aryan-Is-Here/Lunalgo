@@ -114,6 +114,7 @@ export function SolverPage() {
         <p className="lede">Type a recurrence, pick a method and follow the reasoning at your own speed, all the way to the running time.</p>
       </header>
       <div className="solver" id="solve">
+        <h2 className="sr">Solver</h2>
         {id && link && <From id={id} link={link} at={at} onPick={(i) => go({ algorithm: id, case: `${i + 1}` })} />}
         <Ask text={text} onSolve={(r) => go({ r })} />
         <p className="sr" role="status">{solved && `Solved ${text}`}</p>

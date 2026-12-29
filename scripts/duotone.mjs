@@ -36,8 +36,11 @@ const photos = [
 ]
 
 await Promise.all(photos.map(async ([src, name, box]) => {
-  const img = await tone(sharp(SRC + src + '.jpg').extract(box).resize({ width: 900 }), PHOTO)
-  await img.webp({ quality: 80 }).toFile(`public/img/${name}.webp`)
+  // The small one is for the hero and phones, the large one for sharp screens.
+  for (const width of [480, 900]) {
+    const img = await tone(sharp(SRC + src + '.jpg').extract(box).resize({ width }), PHOTO)
+    await img.webp({ quality: 72, effort: 6 }).toFile(`public/img/${name}-${width}.webp`)
+  }
 }))
 
 // The moon: find the lit disc, crop to it, cut everything outside the circle.
@@ -50,7 +53,7 @@ for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
 }
 const inset = 6
 const size = Math.min(x1 - x0, y1 - y0) - inset * 2
-const S = 560
+const S = 360
 const moon = await tone(sharp(SRC + 'moon1.jpg').extract({
   left: Math.round((x0 + x1 - size) / 2), top: Math.round((y0 + y1 - size) / 2), width: size, height: size,
 }).resize(S, S), MOON)

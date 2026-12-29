@@ -2,7 +2,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { asset } from '../lib/asset'
 
 export const Wordmark = () => (
-  <span className="wordmark" aria-label="Lunalgo">
+  <span className="wordmark">
+    <span className="sr">Lunalgo</span>
     <span aria-hidden="true">Lunalg<img src={asset('img/moon.webp')} alt="" /></span>
   </span>
 )

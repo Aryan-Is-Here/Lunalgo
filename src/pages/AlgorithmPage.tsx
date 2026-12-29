@@ -2,7 +2,7 @@ import { use, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { findSection, type Entry } from '../algorithms/catalog'
 import { Action } from '../components/Action'
-import { FitStack } from '../components/FitStack'
+import { FitStack, type Line } from '../components/FitStack'
 import { Tex } from '../components/Tex'
 import type { AnyAlgorithm } from '../engine/types'
 import { useTitle } from '../lib/useTitle'
@@ -35,6 +35,12 @@ export function AlgorithmPage() {
     )
   }
   return <Loaded key={entry.id} entry={entry} section={section} />
+}
+
+/** A long name takes two lines: on one it would be too small to read on a phone. */
+const nameLines = (name: string): Line[] => {
+  const cut = name.length > 20 ? name.lastIndexOf(' ') : -1
+  return (cut < 0 ? [name] : [name.slice(0, cut), name.slice(cut + 1)]).map((text) => ({ text, face: 'wide' }))
 }
 
 const Points = ({ title, items }: { title: string; items: string[] }) => (
@@ -83,7 +89,7 @@ function Loaded({ entry, section }: { entry: Entry; section: { id: string; name:
           <Link to="/algorithms">Algorithms</Link>
           <Link to={`/algorithms/${section.id}`}>{section.name}</Link>
         </nav>
-        <FitStack as="h1" label={`${entry.name} ${algorithm.aside}`} lines={[{ text: entry.name, face: 'wide' }, { text: algorithm.aside, face: 'tall' }]} />
+        <FitStack as="h1" label={`${entry.name} ${algorithm.aside}`} lines={[...nameLines(entry.name), { text: algorithm.aside, face: 'tall' }]} />
         <div className="algo-about">{algorithm.about.map((text) => <p key={text}>{text}</p>)}</div>
         <Action to="#visualizer">Go to visualizer</Action>
       </header>
