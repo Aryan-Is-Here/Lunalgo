@@ -3,29 +3,42 @@ import type { AnyAlgorithm, Language } from '../engine/types'
 import { usePlayer } from '../engine/usePlayer'
 import { CodePanel } from './CodePanel'
 import { Controls } from './Controls'
+import { Guide, useGuide } from './Guide'
 import { InputBar } from './InputBar'
 
 export function Visualizer({ algorithm }: { algorithm: AnyAlgorithm }) {
-  const [run, setRun] = useState({ id: 0, input: algorithm.input.initial })
+  const [run, setRun] = useState({ id: 0, input: algorithm.input.initial, play: false })
   const [language, setLanguage] = useState<Language>('cpp')
   const options = algorithm.input.fields.some((field) => field.options)
+  const host = useRef<HTMLElement>(null)
+  const help = useRef<HTMLButtonElement>(null)
+  const guide = useGuide(host)
+  const closeGuide = () => {
+    // Closing removes the focused button, so hand the focus on.
+    if (host.current!.querySelector('.guide')?.contains(document.activeElement)) help.current!.focus({ preventScroll: true })
+    guide.close()
+  }
   return (
-    <section className="visualizer" id="visualizer" aria-label="Visualizer" data-options={options || undefined}>
-      <InputBar spec={algorithm.input} onRun={(input) => setRun((now) => ({ id: now.id + 1, input }))} />
-      {/* A new input starts over: step 1, paused, zoomed to fit. */}
-      <Stage key={run.id} algorithm={algorithm} input={run.input} language={language} onLanguage={setLanguage} />
+    <section ref={host} className="visualizer" id="visualizer" aria-label="Visualizer" data-options={options || undefined}>
+      {guide.open && <Guide host={host} asked={guide.open === 'asked'} run={run.id} onClose={closeGuide} />}
+      <InputBar spec={algorithm.input} onRun={(input, play) => setRun((now) => ({ id: now.id + 1, input, play }))}>
+        <button ref={help} type="button" className="ctl ctl-help" aria-expanded={guide.open !== null} onClick={() => (guide.open ? closeGuide() : guide.ask())}>How to use</button>
+      </InputBar>
+      {/* A new input starts over at step 1, zoomed to fit. Run also plays it. */}
+      <Stage key={run.id} algorithm={algorithm} input={run.input} play={run.play} language={language} onLanguage={setLanguage} />
     </section>
   )
 }
 
-function Stage({ algorithm, input, language, onLanguage }: {
+function Stage({ algorithm, input, play, language, onLanguage }: {
   algorithm: AnyAlgorithm
   input: unknown
+  play: boolean
   language: Language
   onLanguage: (language: Language) => void
 }) {
   const frames = useMemo(() => algorithm.run(input), [algorithm, input])
-  const player = usePlayer(frames.length)
+  const player = usePlayer(frames.length, { play })
   const area = useRef<HTMLDivElement>(null)
   const frame = frames[player.index]
   const { View, legend, code } = algorithm

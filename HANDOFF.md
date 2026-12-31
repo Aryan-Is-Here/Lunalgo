@@ -6,8 +6,8 @@ The main guide to the project. Read it at the start of a session, update it at t
 
 - **Current phase:** 9 is done, so every planned phase is built.
 - **Published:** everything up to Phase 9, and the README.
-- **After Phase 9:** `README.md` with screenshots in `docs/images/`, and the star section on the home page.
-- **Last updated:** 2026-12-29
+- **After Phase 9:** `README.md` with screenshots in `docs/images/`, and the star section on the home page. Then, because visitors struggled to use the visualizers: a guide (`src/visualizer/Guide.tsx`) that opens once on a first visit, a "How to use" button, Run now plays the steps, and the algorithms page suggests merge sort as a first one.
+- **Last updated:** 2026-12-31
 
 ## Goal
 
@@ -78,7 +78,7 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/derivation/` | Solver UI: `Solution` (answer, method tabs, player), `Sheet` (lines so far), `TreeView`, side panels |
 | `src/engine/` | Types, frame recorder, reading typed input (`input.ts`), wording for messages (`text.ts`), code tags, `usePlayer` |
 | `src/views/` | `ZoomPane`, `CellRow` (array cells, brackets, call bars), `Disc` (tree node), `Table`, `GraphDrawing`, `layout.ts` (trees), `graph.ts` (graphs), `useGlide` (moving nodes) |
-| `src/visualizer/` | Input bar, stage, controls, code panel |
+| `src/visualizer/` | Input bar, stage, controls, code panel, and the guide for new visitors. The guide finds its parts by class name and remembers it was seen in `localStorage` |
 | `src/algorithms/catalog.ts` | All 31 algorithms. An entry with `load` is live, one without says "Coming" |
 | `src/algorithms/graph.ts`, `knapsack.ts` | Input that several algorithms share: typed and random graphs, items for a bag |
 | `src/algorithms/backtracking/search.ts`, `SearchView.tsx` | State space tree: recording a search, drawing it, jumping to a step |

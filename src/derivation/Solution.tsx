@@ -18,7 +18,7 @@ import { TreeView } from './TreeView'
 const PACE = 2800
 
 function Player({ steps, side, labelledBy }: { steps: Step[]; side: (row: number) => ReactNode; labelledBy?: string }) {
-  const player = usePlayer(steps.length, PACE)
+  const player = usePlayer(steps.length, { pace: PACE })
   const area = useRef<HTMLDivElement>(null)
   const beside = side(steps[player.index].row ?? 0)
   return (

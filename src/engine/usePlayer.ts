@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 
 export const speeds = [0.5, 1, 2, 4]
 
-/** Position in a list of frames, plus the clock that moves it. `pace` is milliseconds per frame at normal speed. */
-export function usePlayer(length: number, pace = 1100) {
+/** Position in a list of frames, plus the clock that moves it. `pace` is milliseconds per frame at normal speed, `play` starts the clock at once. */
+export function usePlayer(length: number, { pace = 1100, play = false } = {}) {
   const [at, setAt] = useState({ index: 0, forward: true })
-  const [running, setRunning] = useState(false)
+  const [running, setRunning] = useState(play)
   const [speed, setSpeed] = useState(1)
   const last = length - 1
   const atEnd = at.index >= last

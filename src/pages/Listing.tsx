@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { findSection, sections, total, type Entry, type Section } from '../algorithms/catalog'
+import { Action } from '../components/Action'
 import { FitStack } from '../components/FitStack'
 import { useTitle } from '../lib/useTitle'
 import { NotFound } from './NextUp'
@@ -35,8 +36,9 @@ export function AlgorithmsPage() {
         <FitStack as="h1" label="Algorithms (pick one)" lines={[{ text: 'Algorithms', face: 'wide' }, { text: '(pick one)', face: 'tall' }]} />
         <p className="lede">
           {total} algorithms in six sections. Give one your own input, then step forward, back or pause while the
-          running line of code lights up.
+          running line of code lights up. New here? Merge sort is a good first one.
         </p>
+        <Action to="/algorithms/sorting/merge-sort#visualizer">Start with merge sort</Action>
       </header>
       {sections.map((section) => (
         <section key={section.id} className="listing" id={section.id}>

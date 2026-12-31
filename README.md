@@ -31,6 +31,7 @@ Step through 31 algorithms on your own input, and solve recurrence relations lin
 - **The running line of code is highlighted** in C++, Java or C, next to the current value of each variable.
 - **One sentence per step** says what just happened and why.
 - **Zoom and pan** any drawing with a mouse, touch or the keyboard.
+- **A five-step guide** shows new visitors around, and opens again from the "How to use" button.
 - **The theory comes first:** each page explains what the algorithm does, where it's used, its advantages and disadvantages, and its time and space cost.
 
 ### Recurrence relations solver
