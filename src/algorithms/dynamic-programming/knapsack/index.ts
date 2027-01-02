@@ -11,7 +11,7 @@ export const algorithm: Algorithm<KnapsackInput, KnapsackState> = {
   aside: '(take it or leave it)',
   about: [
     'You have a bag that holds a certain weight, and items that each have a value and a weight. Every item goes in whole or stays out: 1 or 0, which gives the problem its name. Taking the best value per kilo first can go wrong here, because it may leave a gap that nothing fills.',
-    'So answer smaller questions first: what is the best bag with only the first few items and less room? For each new item there are just two options, with it or without it, and both answers are in the row above. At the end, walking back through the table shows which items were packed.',
+    'So answer smaller questions first: what is the best bag with only the first few items and less room? For each new item there are just two options, with it or without it, and both answers are in the row above. Since every item is tried both ways, their order doesn’t matter and nothing has to be sorted first. At the end, walking back through the table shows which items were packed.',
   ],
   uses: [
     'Choosing projects or adverts under a fixed budget',

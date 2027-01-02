@@ -135,7 +135,7 @@ export function heapFrames({ operation, numbers, at, key }: HeapInput): Frame<He
       show('refill', `Take ${out} out. The heap is empty now.`)
       show('fixTop', 'There is nothing left to sink.')
     }
-    show('giveTop', `Return ${out}. What remains is still a heap, after ${totals()}.`)
+    show('giveTop', `Return ${out}. ${n ? 'What remains is still a heap' : 'Nothing is left'}, after ${totals()}.`)
   } else if (operation === 'insert') {
     a.push(null)
     n++

@@ -11,7 +11,7 @@ export const algorithm: Algorithm<StartInput, BellmanFordState> = {
   aside: '(check it all, again)',
   about: [
     'Bellman-Ford finds the shortest way from one place to every other, just like Dijkstra, but it also copes with negative weights. It checks every edge, round after round. After round k, every shortest way with at most k edges has been found, and none needs more than V - 1.',
-    'If something still improves after that, the graph has a negative cycle: a loop that gets cheaper every time you go around it.',
+    'If something still improves after that, the start can reach a negative cycle: a loop that gets cheaper every time you go around it.',
     'Bellman-Ford isn’t actually greedy. It never settles on a choice and keeps correcting earlier ones, which is closer to dynamic programming. It is listed here so you can compare it with Dijkstra.',
   ],
   uses: [

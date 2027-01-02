@@ -73,7 +73,7 @@ export function bellmanFordFrames({ n, edges, start }: StartInput): Frame<Bellma
   round = null
   const broken = edges.findIndex(({ u, v, w }) => dist[u] !== null && dist[u] + w < dist[v]!)
   if (broken < 0) {
-    show('verify', 'Check every edge once more. None of them can shorten anything, so there is no negative cycle.')
+    show('verify', `Check every edge once more. None of them can shorten anything, so no negative cycle can be reached from ${letter(start)}.`)
     const missing = dist.flatMap((distance, v) => (distance === null ? [letter(v)] : []))
     show('done', `The distances are final. ${missing.length ? `There is no way to ${listed(missing)}.` : `The marked edges are the shortest ways from ${letter(start)}.`}`, null, { finished: true })
     return frames

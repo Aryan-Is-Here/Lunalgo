@@ -129,12 +129,16 @@ export function binomialFrames({ operation, numbers, others, times, changes }: H
     const roots = rows.heap!.filter((tree) => tree !== null)
     const z = roots.reduce((best, tree) => (tree.key < best.key ? tree : best))
     const k = rows.heap!.indexOf(z)
-    show('min', `Every tree has its smallest key at the top, so compare the ${plural(roots.length, 'root')}. ${z.key} is the smallest.`, { at: z, touched: roots.filter((tree) => tree !== z), now: { min: z.key } })
+    show('min', roots.length === 1
+      ? `Every tree has its smallest key at the top. There is only one tree, so its root ${z.key} is the smallest key.`
+      : `Every tree has its smallest key at the top, so compare the ${roots.length} roots. ${z.key} is the smallest.`, { at: z, touched: roots.filter((tree) => tree !== z), now: { min: z.key } })
     rows.heap![k] = null
     for (const kid of z.kids) kid.parent = null
     rows.new = [...z.kids]
-    show('take', z.kids.length ? `Take out ${z.key}. ${z.kids.length === 1 ? 'Its only child is a tree of order 0, so it forms a heap of its own.' : `Its children are trees of orders ${listed(z.kids.map((_, i) => i).reverse())}, so they form a heap of their own.`}` : `Take out ${z.key}. It has no children, so nothing else changes.`, { touched: z.kids })
-    show('start', 'Merge what is left with the children, starting at order 0.')
+    show('take', z.kids.length ? `Take out ${z.key}. ${z.kids.length === 1 ? 'Its only child is a tree of order 0, so it forms a heap of its own.' : `Its children are trees of orders ${listed(z.kids.map((_, i) => i).reverse())}, so they form a heap of their own.`}` : `Take out ${z.key}. ${roots.length === 1 ? 'It was the last key.' : 'It has no children, so there is nothing to add to the rest.'}`, { touched: z.kids })
+    show('start', z.kids.length
+      ? 'Merge what is left with the children, starting at order 0.'
+      : roots.length === 1 ? 'Merge as always, this time two empty heaps.' : 'Merge as always. Merging with an empty heap leaves every tree as it is.')
     merge()
   }
 

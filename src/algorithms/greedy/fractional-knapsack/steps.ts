@@ -43,7 +43,7 @@ export function fractionalFrames({ items: input, capacity }: KnapsackInput): Fra
   for (const [i, item] of items.entries()) {
     const { name, value, weight } = item
     if (room === 0) {
-      show('full', `The bag is full, so ${name} and everything after it stay behind.`, { x: name }, { looking: i })
+      show('full', `The bag is full, so ${i === items.length - 1 ? `${name} stays` : `${name} and everything after it stay`} behind.`, { x: name }, { looking: i })
       break
     }
     counts['items looked at']++

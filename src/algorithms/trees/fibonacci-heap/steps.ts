@@ -102,7 +102,9 @@ export function fibonacciFrames({ operation, numbers, times, changes }: HeapInpu
     }
     seen = null
     const last = min as Node | null
-    show('rebuild', last ? `${plural(roots.length, 'tree is', 'trees are')} left, each with a different number of children. The smallest root is ${last.key}, so it is the new minimum.` : 'Nothing is left. The heap is empty.', last, [], { x: null, y: null, degree: null })
+    show('rebuild', last ? roots.length === 1
+      ? `1 tree is left, so its root ${last.key} is the new minimum.`
+      : `${roots.length} trees are left, each with a different number of children. The smallest root is ${last.key}, so it is the new minimum.` : 'Nothing is left. The heap is empty.', last, [], { x: null, y: null, degree: null })
   }
 
   function extractMin() {
@@ -167,11 +169,11 @@ export function fibonacciFrames({ operation, numbers, times, changes }: HeapInpu
     quiet = true
     numbers.forEach(insert)
     quiet = false
-    show('min', `${plural(numbers.length, 'key was', 'keys were')} inserted, and each is still a tree of its own. ${times === 1 ? 'Take out the smallest one.' : `Take out the smallest one, ${times} times.`}`)
+    show('min', `${numbers.length === 1 ? 'One key was inserted, as a tree of its own.' : `${numbers.length} keys were inserted, and each is still a tree of its own.`} ${times === 1 ? 'Take out the smallest one.' : `Take out the smallest one, ${times} times.`}`)
     for (let i = 0; i < times; i++) extractMin()
   } else if (operation === 'insert') {
     numbers.forEach(insert)
-    show('insert', `All ${plural(numbers.length, 'key')} are in, and every one is still a tree of its own. Tidying up waits until the minimum is taken out.`)
+    show('insert', `${numbers.length === 1 ? 'The only key is in, as a tree of its own.' : `All ${numbers.length} keys are in, and every one is still a tree of its own.`} Tidying up waits until the minimum is taken out.`)
   } else {
     numbers.forEach(insert)
     extractMin()

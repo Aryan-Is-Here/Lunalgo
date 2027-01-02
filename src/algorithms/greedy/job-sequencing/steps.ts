@@ -43,7 +43,7 @@ export function jobFrames(input: Job[]): Frame<JobState>[] {
         break
       }
       if (t === 1) dropped.push(name)
-      show('look', t === 1 ? `Slot 1 is taken by ${there} too. ${name} can’t be done in time, so leave it out.` : `Slot ${t} is taken by ${there}. Try one slot earlier.`, { t }, { job: name, looking: t })
+      show('look', t === 1 ? `Slot 1 is taken by ${there}${Math.min(n, deadline) > 1 ? ' too' : ''}. ${name} can’t be done in time, so leave it out.` : `Slot ${t} is taken by ${there}. Try one slot earlier.`, { t }, { job: name, looking: t })
     }
     if (t === 0) continue
     slots[t - 1] = name

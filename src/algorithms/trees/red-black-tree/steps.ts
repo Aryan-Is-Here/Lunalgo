@@ -213,7 +213,7 @@ export function redBlackFrames({ operation, numbers, remove }: TreeInput): Frame
   const summary = () => `The longest path has ${plural(height(root), 'node')}, and with ${plural(size, 'key')} it can never have more than ${Math.floor(2 * Math.log2(size + 1))}.`
   if (operation === 'insert') {
     current = null
-    show('root', `All ${plural(size, 'key')} are in. ${summary()}`)
+    show('root', `${size === 1 ? 'The only key is' : `All ${size} keys are`} in. ${summary()}`)
     return frames
   }
   quiet = false

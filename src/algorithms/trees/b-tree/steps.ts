@@ -177,7 +177,7 @@ export function bTreeFrames({ operation, numbers, remove, t }: TreeInput): Frame
   numbers.forEach(insert)
   if (operation === 'insert') {
     current = null
-    show('place', `All ${plural(size, 'key')} are in, on ${plural(height(root), 'level')}. All leaves are on the same one.`)
+    show('place', `${size === 1 ? 'The only key is' : `All ${size} keys are`} in, on ${plural(height(root), 'level')}. All leaves are on the same one.`)
     return frames
   }
   quiet = false

@@ -7,7 +7,8 @@ The main guide to the project. Read it at the start of a session, update it at t
 - **Current phase:** 9 is done, so every planned phase is built.
 - **Published:** everything up to Phase 9, and the README.
 - **After Phase 9:** `README.md` with screenshots in `docs/images/`, and the star section on the home page. Then, because visitors struggled to use the visualizers: a guide (`src/visualizer/Guide.tsx`) that opens once on a first visit, a "How to use" button, Run now plays the steps, and the algorithms page suggests merge sort as a first one.
-- **Last updated:** 2026-12-31
+- **Audit of every simulation (2027-01-02):** each one was compared with an independent method, including on graphs in separate parts, ties and single items. Every result was right. Fixed: Bellman-Ford claimed there was no negative cycle when the start just couldn't reach it, and a few sentences that read wrong for tiny inputs. 0/1 knapsack needs no sorting, since the order of its items can't change the answer. Only fractional knapsack sorts, by value per kilo.
+- **Last updated:** 2027-01-02
 
 ## Goal
 
@@ -84,7 +85,7 @@ Vite 8, React 19, TypeScript, react-router 7, plain CSS. No backend.
 | `src/algorithms/backtracking/search.ts`, `SearchView.tsx` | State space tree: recording a search, drawing it, jumping to a step |
 | `src/algorithms/trees/keys.ts`, `heaps.ts`, `HeapTrees.tsx` | Input for the two search trees and the two heaps, and the drawing the heaps share |
 | `src/algorithms/<section>/<id>/` | One algorithm: text, input, steps, view, code in three languages |
-| `tests/` | `pages/` holds checks every algorithm must pass and draws every step, `samples/` compiles and runs the code shown, `<section>.test.ts` checks results against an independent method, `recurrences.ts` lists textbook recurrences with their answers |
+| `tests/` | `pages/` holds checks every algorithm must pass and draws every step, `samples/` compiles and runs the code shown, `<section>.test.ts` checks results against an independent method, `messages.test.ts` checks the wording for tiny or odd inputs, `recurrences.ts` lists textbook recurrences with their answers |
 | `src/styles/global.css` | Palette, role variables, shared components |
 | `src/styles/home.css` | Home page, plus `.lede` and `.next-up` |
 | `src/styles/inner.css`, `solver.css` | Inner pages and the visualizer, the solver |
